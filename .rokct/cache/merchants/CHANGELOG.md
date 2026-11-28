@@ -1,3 +1,19 @@
+## 1.39.1
+
+- Tablets: manager and customer pages keep a readable width or are marked single plane.
+
+## 1.39.0
+
+- feat: the approved Juvo Manager login (Ray, APPROVED.md 27-28 Nov 2026) through auth_sdk 1.26.0's StatementEntry, light and dark. Needs auth_sdk >= 1.26.0 (Users#181).
+
+## 1.38.10
+
+- Manager app reads its own web address, MANAGER_WEB_URL (Ray 2026-11-27: each paas app has its own key; the old marketplace keys are removed).
+
+## 1.38.9
+
+- Juvo apps read their own web address, MARKETPLACE_WEB_URL (platform.juvo.app), instead of the empty shared WEB_URL.
+
 ## 1.38.8
 
 - fix(sync-issues): no loading spinner while issues load; the list stays empty until the first fetch returns.

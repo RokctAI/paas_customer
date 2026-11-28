@@ -1,3 +1,11 @@
+## 1.17.9
+
+- Customer app reads its own web address, CUSTOMER_WEB_URL (Ray 2026-11-27: each paas app has its own key; the old marketplace keys are removed).
+
+## 1.17.8
+
+- Juvo apps read their own web address, MARKETPLACE_WEB_URL (platform.juvo.app), instead of the empty shared WEB_URL.
+
 ## 1.17.7
 
 - feat(i18n): Afrikaans copy for 13 translation keys this SDK uses and English copy for 13, so both languages are complete. No behaviour change in English except proper wording where a key was humanized.

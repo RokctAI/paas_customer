@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.113.8",
+      "version": "1.116.1",
       "files": {
         "lib/main.dart": "92423f25fa33333d67d8bd380b35d328cc5350033e61f0b750952a6d51641c34",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
@@ -347,7 +347,7 @@
       }
     },
     "marketplace_sdk": {
-      "version": "1.17.7",
+      "version": "1.17.9",
       "files": {
         "lib/presentation/routes/marketplace_route_pages.dart": "ba5b8dfae45b0ee10314f84d9b0adcabbccc9569a8a3f49ea1102c2ceb12d1d6"
       },
@@ -626,10 +626,16 @@
         "assets/lottie/",
         "assets/svgs/",
         "assets/temp/"
-      ]
+      ],
+      "constants": {
+        "overrides": {
+          "webUrl": "const String.fromEnvironment('CUSTOMER_WEB_URL', defaultValue: String.fromEnvironment('WEB_URL'))"
+        },
+        "_comment": "Only paas_customer composes marketplace_sdk. Customer app reads its own web address, CUSTOMER_WEB_URL (Ray 2026-11-27: each paas app has its own key; the old marketplace keys are removed)."
+      }
     },
     "auth_sdk": {
-      "version": "1.22.9",
+      "version": "1.25.0",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "87b5d1dbc3f0f9417db5289be2c1ebbcb7dfecf1638f348b6f5ee1581f7ce4d2",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -807,10 +813,10 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.38.8",
+      "version": "1.39.1",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
-        "lib/presentation/routes/merchants_customer_route_pages.dart": "94118cddd225b802a07db40ac5683697fd190d5d1de42494d955fc3f7eb79456",
+        "lib/presentation/routes/merchants_customer_route_pages.dart": "ac1b13e9eb84118eb5a93057ad50a81cc7ad76c5926aa70d075bb9f0013e0749",
         "assets/demo/merchants/api.seller_shop.update_shop.json": "6217983659f930765a1349ed444d6544aae7d8aa9c2b26448f61dc25512999a3",
         "assets/demo/merchants/api.seller_shop.get_quick_flow_settings.json": "20fa3697d095c6c611fc0ee672dbf155fae3b7f34fdd69d76e5b6d91eacd1bb8",
         "assets/demo/merchants/api.shop.get_shops_by_ids.json": "8e81243b0073e7187a7475ef75d85f25bd4fe51a313d2cbc2a3c03c72a30ed7d",
@@ -991,9 +997,9 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.32.3",
+      "version": "1.32.5",
       "files": {
-        "lib/presentation/routes/orders_customer_route_pages.dart": "acadebdd2b7525434e765bf02683c151b97d7a392e1552d8f2af02b916a4702c"
+        "lib/presentation/routes/orders_customer_route_pages.dart": "e7efc193822c6bca4b3e30eb583d3755fc1cf886b4df68c20f230151997c9bec"
       },
       "routes": [
         {
@@ -1377,7 +1383,7 @@
       }
     },
     "delivery_sdk": {
-      "version": "1.32.4",
+      "version": "1.33.0",
       "files": {
         "assets/svg/balance.svg": "6f17d12b29de8e5500bc445ee89eec5c1fc8830cea42711af9bf80975e6b79ce",
         "assets/image/my_location.png": "0e6b49eb78d1f74ac96ac24ce39f834105ce68e361c302038ba9cefdcd926126",
@@ -1500,7 +1506,7 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.23.5",
+      "version": "1.23.7",
       "files": {
         "assets/demo/comms/api.notification.read_all_notifications.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
         "assets/demo/comms/api.notification.get_notification_count.json": "7f5fe0c8c47d512222153d9e5f72618d2952b88439c3b121ff492a8f02469314",
@@ -1869,7 +1875,7 @@
       ]
     },
     "telemetry_sdk": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "files": {},
       "routes": [],
       "app_routes": [],
@@ -1880,10 +1886,10 @@
       "boot_hooks": []
     },
     "booking_sdk": {
-      "version": "1.2.6",
+      "version": "1.2.7",
       "files": {
-        "lib/presentation/pages/reservations/reservations_page.dart": "31dd111ff24ef746f0c11208bf258ff4ace786b7ad261a74e9e75ac3ee7fa236",
-        "lib/presentation/pages/reservations/new_reservation_page.dart": "48719b888173cdb8c185ed7c61f190c7b16d06d869680f76c83d862851600254"
+        "lib/presentation/pages/reservations/reservations_page.dart": "6a7a8ed2b06d4a188eaf8f760abfb400243ec1020ee05ca53582f2b93689274c",
+        "lib/presentation/pages/reservations/new_reservation_page.dart": "02097acb2c0b7c58a74c8713810f35910f73e3419e0cedd2ec974419403ff7cb"
       },
       "routes": [
         {
@@ -1979,28 +1985,28 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.113.8",
-      "hash": "ed895a7b4d56a88c"
+      "version": "1.116.1",
+      "hash": "05e83a00092a32a7"
     },
     "comms": {
-      "version": "1.23.5",
-      "hash": "18f9b7c36f703df1"
+      "version": "1.23.7",
+      "hash": "c0d5590501b40f84"
     },
     "marketplace": {
-      "version": "1.17.7",
-      "hash": "6d9eaa67b5dedb36"
+      "version": "1.17.9",
+      "hash": "7ed32ec683f6d1e8"
     },
     "merchants": {
-      "version": "1.38.8",
-      "hash": "bf06f5f92cc0bfb0"
+      "version": "1.39.1",
+      "hash": "f197419f23e1d213"
     },
     "products": {
       "version": "1.13.5",
       "hash": "54c5f858894b9e55"
     },
     "orders": {
-      "version": "1.32.3",
-      "hash": "eedcae13eff53092"
+      "version": "1.32.5",
+      "hash": "09edb12875d5638d"
     },
     "promotions": {
       "version": "1.4.2",
@@ -2011,8 +2017,8 @@
       "hash": "e363320501796768"
     },
     "auth": {
-      "version": "1.22.9",
-      "hash": "6e5be5450b82aecc"
+      "version": "1.25.0",
+      "hash": "64c92f241ced915e"
     },
     "users": {
       "version": "1.5.4",
@@ -2031,8 +2037,8 @@
       "hash": "08a9da6856a5c560"
     },
     "delivery": {
-      "version": "1.32.4",
-      "hash": "4434907718551863"
+      "version": "1.33.0",
+      "hash": "c363c38d2706dab6"
     },
     "map": {
       "version": "1.5.2",
@@ -2055,12 +2061,12 @@
       "hash": "9413501caf93bf5d"
     },
     "telemetry": {
-      "version": "1.1.1",
-      "hash": "396500678188b0f2"
+      "version": "1.1.2",
+      "hash": "c00e718e39b9e718"
     },
     "booking": {
-      "version": "1.2.6",
-      "hash": "cd62a01c8c3a5fef"
+      "version": "1.2.7",
+      "hash": "0c99863e07b1a3a8"
     },
     "subscriptions": {
       "version": "1.8.1",

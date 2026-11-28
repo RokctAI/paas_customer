@@ -25,6 +25,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:base_sdk/src/application/splash/splash_provider.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:base_sdk/src/presentation/components/whats_new_sheet.dart';
 import 'package:base_sdk/src/services/app_rating.dart';
 import 'package:base_sdk/src/services/local_storage.dart';
 import 'package:base_sdk/src/navigation/app_routes.dart';
@@ -32,6 +33,7 @@ import 'package:base_sdk/src/navigation/signed_out_entry.dart';
 import 'package:base_sdk/src/presentation/adaptive/breakpoints.dart';
 import 'package:base_sdk/src/presentation/adaptive/tour_system_ui.dart';
 import 'package:base_sdk/src/presentation/pages/initial/splash/folding_brand_name.dart';
+import 'package:base_sdk/src/presentation/pages/initial/splash/splash_art.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_connectivity.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
@@ -200,8 +202,19 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   void _leaveSplash(String destination, VoidCallback navigate) {
     if (!mounted) return;
     _removeSplash();
+    // The root overlay outlives this page, so the What's New sheet can open
+    // on the main screen after the splash is replaced.
+    final overlayContext =
+        Navigator.maybeOf(context, rootNavigator: true)?.overlay?.context;
     try {
       navigate();
+      if (destination == 'main' && overlayContext != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (overlayContext.mounted) {
+            unawaited(WhatsNewSheet.maybeShow(overlayContext));
+          }
+        });
+      }
       // A real page is up: from now on, going to the background counts
       // toward a quick return (not for the maintenance page).
       if (destination != 'maintenance') {
@@ -512,6 +525,14 @@ class _SplashPageState extends ConsumerState<SplashPage> {
             _poweredByFooter(),
           ],
         ),
+      );
+    }
+    // An app's own approved splash scene, drawn in code (SplashArt).
+    final art = SplashArt.builder;
+    if (art != null) {
+      return Scaffold(
+        backgroundColor: AppStyle.surfaceFor(Theme.of(context).brightness),
+        body: SizedBox.expand(child: art(context)),
       );
     }
     return Scaffold(
