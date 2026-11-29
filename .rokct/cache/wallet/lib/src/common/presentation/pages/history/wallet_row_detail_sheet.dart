@@ -19,12 +19,14 @@
 // pay schema is unchanged: the home SDK finds its record from the row.
 
 import 'package:base_sdk/src/models/response/wallet_histories_response.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:remixicon/remixicon.dart';
 
 import 'package:wallet_sdk/src/common/translations/wallet_translations.dart';
 
@@ -47,14 +49,9 @@ class WalletRowDetailSheet extends StatelessWidget {
     } catch (e) {
       debugPrint('==> wallet row detail builder failed: $e');
     }
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppStyle.surfaceFor(Theme.of(context).brightness),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-      ),
-      builder: (_) => WalletRowDetailSheet(row: row, extra: extra),
+    showAppSheet<void>(
+      context,
+      (_) => WalletRowDetailSheet(row: row, extra: extra),
     );
   }
 
@@ -81,50 +78,34 @@ class WalletRowDetailSheet extends StatelessWidget {
             ],
           ),
         );
-    return SafeArea(
-      top: false,
-      child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.r, 12.r, 16.r, 24.r),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(
-              child: Container(
-                height: 4.h,
-                width: 48.w,
-                decoration: BoxDecoration(
-                  color: AppStyle.dragElement,
-                  borderRadius: BorderRadius.circular(40.r),
-                ),
-              ),
-            ),
-            16.verticalSpace,
-            Text(
-              AppHelpers.getTranslation(WalletTrKeys.transactionDetails),
-              style: AppStyle.interSemi(size: 18.sp, color: ink),
-            ),
-            12.verticalSpace,
-            Text(
-              AppHelpers.numberFormat(number: row.price),
-              style: AppStyle.interBold(size: 22.sp, color: ink),
-            ),
-            12.verticalSpace,
-            if (when != null)
-              line(
-                AppHelpers.getTranslation(TrKeys.paymentDate),
-                intl.DateFormat('MMM dd, yyyy h:mm a').format(when),
-              ),
-            if ((row.note ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.reference), row.note!),
-            if ((row.type ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.transactionType), row.type!),
-            if ((row.status ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.status), row.status!),
-            if (extra != null) ...[
-              Divider(color: AppStyle.strokeFor(brightness)),
-              extra!,
-            ],
-          ],
+    // The shared sheet (showAppSheet) supplies the paper, drag handle and
+    // scrolling; this is the content.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppSheetHead(
+          icon: Remix.receipt_line,
+          title: AppHelpers.getTranslation(WalletTrKeys.transactionDetails),
         ),
-      ),
+        Text(
+          AppHelpers.numberFormat(number: row.price),
+          style: AppStyle.interBold(size: 22.sp, color: ink),
+        ),
+        12.verticalSpace,
+        if (when != null)
+          line(
+            AppHelpers.getTranslation(TrKeys.paymentDate),
+            intl.DateFormat('MMM dd, yyyy h:mm a').format(when),
+          ),
+        if ((row.note ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.reference), row.note!),
+        if ((row.type ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.transactionType), row.type!),
+        if ((row.status ?? '').isNotEmpty) line(AppHelpers.getTranslation(WalletTrKeys.status), row.status!),
+        if (extra != null) ...[
+          Divider(color: AppStyle.strokeFor(brightness)),
+          extra!,
+        ],
+      ],
     );
   }
 }

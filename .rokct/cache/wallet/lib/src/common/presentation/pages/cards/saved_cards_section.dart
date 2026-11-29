@@ -19,6 +19,7 @@
 
 import 'dart:async';
 
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/telemetry.dart';
@@ -62,27 +63,17 @@ class SavedCardsSectionState extends State<SavedCardsSection> {
   }
 
   Future<void> _remove(WalletSavedCard card) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppHelpers.getTranslation(WalletTrKeys.removeCard)),
-        content: Text(AppHelpers.getTranslation(WalletTrKeys.removeCardConfirm)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(AppHelpers.getTranslation(TrKeys.cancel)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(
-              AppHelpers.getTranslation(WalletTrKeys.removeCard),
-              style: TextStyle(color: AppStyle.red),
-            ),
-          ),
-        ],
-      ),
+    final confirmed = await askAppConfirm(
+      context,
+      icon: Remix.delete_bin_line,
+      tag: AppHelpers.getTranslation(TrKeys.areYouSure),
+      title: AppHelpers.getTranslation(WalletTrKeys.removeCard),
+      sub: AppHelpers.getTranslation(WalletTrKeys.removeCardConfirm),
+      yes: AppHelpers.getTranslation(WalletTrKeys.removeCard),
+      no: AppHelpers.getTranslation(TrKeys.cancel),
+      danger: true,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     setState(() => _removing = card.id);
     try {
       await widget.api.removeCard(card.id);

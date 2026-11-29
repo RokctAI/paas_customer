@@ -1,3 +1,7 @@
+## 1.3.0
+
+- feat: manager booking field prompts and confirms use the shared app sheet (no AlertDialog). Needs base_sdk 1.118.2.
+
 ## 1.2.7
 
 - Tablets: manager and customer pages keep a readable width or are marked single plane.
