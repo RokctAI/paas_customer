@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.118.3",
+      "version": "1.122.0",
       "files": {
         "lib/main.dart": "92423f25fa33333d67d8bd380b35d328cc5350033e61f0b750952a6d51641c34",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
@@ -635,7 +635,7 @@
       }
     },
     "auth_sdk": {
-      "version": "1.25.0",
+      "version": "1.26.5",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "87b5d1dbc3f0f9417db5289be2c1ebbcb7dfecf1638f348b6f5ee1581f7ce4d2",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -1986,8 +1986,8 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.118.3",
-      "hash": "ac9a9e8ed85f18cd"
+      "version": "1.122.0",
+      "hash": "49c36d0761c257c2"
     },
     "comms": {
       "version": "1.23.7",
@@ -2018,8 +2018,8 @@
       "hash": "e363320501796768"
     },
     "auth": {
-      "version": "1.25.0",
-      "hash": "64c92f241ced915e"
+      "version": "1.26.5",
+      "hash": "1a522c29cbd70a27"
     },
     "users": {
       "version": "1.5.4",

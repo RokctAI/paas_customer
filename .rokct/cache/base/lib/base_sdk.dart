@@ -73,6 +73,7 @@ export 'src/presentation/components/helper/shop_bordered_avatar.dart';
 export 'src/presentation/components/loading/loading_list.dart';
 export 'src/presentation/components/loading/tab_bar_loading.dart';
 export 'src/presentation/components/loading.dart';
+export 'src/presentation/components/loading/skeleton.dart';
 export 'src/presentation/components/text_fields/underlined_text_field.dart';
 export 'src/presentation/components/keypad/money_keypad.dart';
 
@@ -125,6 +126,7 @@ export 'src/services/app_ui_keys.dart';
 export 'src/services/route_memory.dart';
 export 'src/services/app_rating.dart';
 export 'src/presentation/components/app_rating_sheet.dart';
+export 'src/presentation/components/app_licences_sheet.dart';
 export 'src/services/customer_cart_store.dart';
 export 'src/services/error_presenter.dart';
 export 'src/services/telemetry.dart';
