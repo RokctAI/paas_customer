@@ -96,7 +96,7 @@ jobs:
       release_strategy: 'weekly'
       build_android: true
       # TEMPORARY (desktop test wave): build the Windows desktop app from the
-      # committed windows/ runner so the app can be desktop-tested. Revert candidate.
+      # windows/ runner desktop_sdk installs on compose. Revert candidate.
       build_windows: true
       # Environment configuration
       node-version: ${{ inputs.node-version || '24' }}
