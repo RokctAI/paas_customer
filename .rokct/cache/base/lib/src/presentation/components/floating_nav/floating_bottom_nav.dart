@@ -233,50 +233,50 @@ class _FloatingBottomNavState extends ConsumerState<FloatingBottomNav> {
     // because the notice reports no intrinsic width of its own.
     final notice = mode.notice;
     final tabsRow = Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          // The leading back segment — PopButton's chevron + label + brand
-          // dash moved inside the pill, split from the tabs by a hairline.
-          // Rendered only when the page passes [FloatingNavTabsMode.back]
-          // (i.e. when it can pop); the page then draws no back button of
-          // its own. The bar's one navigation exception — it never carries
-          // the active indicator (see FloatingNavBack).
-          if (mode.back != null) ...[
-            _BackSegment(back: mode.back!),
-            // The hairline splits back from the tabs. A back-only pill —
-            // empty tabs, no trailing actions: the no-tab-set apps'
-            // pushed routes — has nothing to split from, so it draws none.
-            if (mode.hasEntries)
-              Container(
-                width: 1,
-                height: 26.r,
-                margin: EdgeInsets.symmetric(horizontal: 4.r),
-                color: AppStyle.white.withValues(alpha: 0.16),
-              ),
-          ],
-          for (var i = 0; i < mode.tabs.length; i++)
-            BottomNavigatorItem(
-              selectItem: () {
-                ref.read(floatingProvider.notifier).changeScrolling(false);
-                mode.onSelect(i);
-              },
-              index: i,
-              currentIndex: mode.currentIndex,
-              isScrolling: isScrolling,
-              selectIcon: mode.tabs[i].selectIcon,
-              unSelectIcon: mode.tabs[i].unSelectIcon,
-              label: mode.tabs[i].label,
-              marker: mode.tabs[i].marker,
-              indicator: mode.indicator,
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        // The leading back segment — PopButton's chevron + label + brand
+        // dash moved inside the pill, split from the tabs by a hairline.
+        // Rendered only when the page passes [FloatingNavTabsMode.back]
+        // (i.e. when it can pop); the page then draws no back button of
+        // its own. The bar's one navigation exception — it never carries
+        // the active indicator (see FloatingNavBack).
+        if (mode.back != null) ...[
+          _BackSegment(back: mode.back!),
+          // The hairline splits back from the tabs. A back-only pill —
+          // empty tabs, no trailing actions: the no-tab-set apps'
+          // pushed routes — has nothing to split from, so it draws none.
+          if (mode.hasEntries)
+            Container(
+              width: 1,
+              height: 26.r,
+              margin: EdgeInsets.symmetric(horizontal: 4.r),
+              color: AppStyle.white.withValues(alpha: 0.16),
             ),
-          if (mode.profile != null) _ProfileEntry(profile: mode.profile!),
-          // Not destinations: these invoke a mode rather than moving the
-          // viewer, so they never carry the active indicator.
-          for (final action in mode.trailing)
-            _NavActionButton(action: action, compact: true),
         ],
-      );
+        for (var i = 0; i < mode.tabs.length; i++)
+          BottomNavigatorItem(
+            selectItem: () {
+              ref.read(floatingProvider.notifier).changeScrolling(false);
+              mode.onSelect(i);
+            },
+            index: i,
+            currentIndex: mode.currentIndex,
+            isScrolling: isScrolling,
+            selectIcon: mode.tabs[i].selectIcon,
+            unSelectIcon: mode.tabs[i].unSelectIcon,
+            label: mode.tabs[i].label,
+            marker: mode.tabs[i].marker,
+            indicator: mode.indicator,
+          ),
+        if (mode.profile != null) _ProfileEntry(profile: mode.profile!),
+        // Not destinations: these invoke a mode rather than moving the
+        // viewer, so they never carry the active indicator.
+        for (final action in mode.trailing)
+          _NavActionButton(action: action, compact: true),
+      ],
+    );
     final pill = _Housing(
       radius: notice == null ? 100.r : 30.r,
       // With a companion the pill and the button beside it scale down
@@ -792,6 +792,9 @@ class _ComposerBlockState extends State<_ComposerBlock> {
   final TextEditingController _own = TextEditingController();
   final FocusNode _focus = FocusNode();
   bool _hasText = false;
+  bool _focused = false;
+  // One field moving between the closed and open layouts keeps its focus.
+  final GlobalKey _fieldKey = GlobalKey();
 
   /// The caller's controller when it passes one (a draft kept per chat),
   /// else the bar's own.
@@ -807,9 +810,11 @@ class _ComposerBlockState extends State<_ComposerBlock> {
     super.initState();
     _controller.addListener(_textChanged);
     _hasText = _controller.text.trim().isNotEmpty;
-    _focus.addListener(
-      () => widget.input?.onFocusChanged?.call(_focus.hasFocus),
-    );
+    _focus.addListener(() {
+      if (_focus.hasFocus != _focused)
+        setState(() => _focused = _focus.hasFocus);
+      widget.input?.onFocusChanged?.call(_focus.hasFocus);
+    });
   }
 
   @override
@@ -830,6 +835,10 @@ class _ComposerBlockState extends State<_ComposerBlock> {
     _focus.dispose();
     super.dispose();
   }
+
+  /// Closed: nothing typed, not focused, nothing risen above the field.
+  bool get _collapsed =>
+      !_focused && !_hasText && widget.panel == null && widget.input != null;
 
   void _submit() {
     final text = _controller.text.trim();
@@ -915,75 +924,141 @@ class _ComposerBlockState extends State<_ComposerBlock> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        children: [
-                          if (input != null && !input.enabled)
-                            Padding(
-                              padding: EdgeInsets.only(right: 8.r),
-                              child: Icon(
-                                Remix.lock_line,
-                                size: 17.r,
-                                color: AppStyle.white.withOpacity(0.42),
+                      // Closed (Ray 2026-12-07): not tapped and nothing
+                      // typed, the leading buttons hide and the placeholder
+                      // shares one row with the right-hand buttons. A tap
+                      // opens it: the field takes the upper row and the
+                      // leading buttons come back below.
+                      if (_collapsed)
+                        Row(
+                          children: [
+                            if (input != null && !input.enabled)
+                              Padding(
+                                padding: EdgeInsets.only(right: 8.r),
+                                child: Icon(
+                                  Remix.lock_line,
+                                  size: 17.r,
+                                  color: AppStyle.white.withOpacity(0.42),
+                                ),
                               ),
-                            ),
-                          Expanded(
-                            child: TextField(
-                              controller: _controller,
-                              focusNode: _focus,
-                              enabled: enabled,
-                              minLines: 1,
-                              maxLines: 4,
-                              textInputAction: TextInputAction.send,
-                              onSubmitted: (_) => _submit(),
-                              style: TextStyle(
-                                fontSize: 15.sp,
-                                color: AppStyle.white,
-                              ),
-                              cursorColor: AppStyle.primary,
-                              decoration: InputDecoration(
-                                isDense: true,
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                disabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.zero,
-                                hintText: input?.placeholder ?? '',
-                                hintStyle: TextStyle(
+                            Expanded(
+                              child: TextField(
+                                key: _fieldKey,
+                                controller: _controller,
+                                focusNode: _focus,
+                                enabled: enabled,
+                                minLines: 1,
+                                maxLines: 4,
+                                textInputAction: TextInputAction.send,
+                                onSubmitted: (_) => _submit(),
+                                style: TextStyle(
                                   fontSize: 15.sp,
-                                  color: AppStyle.white.withOpacity(0.45),
+                                  color: AppStyle.white,
+                                ),
+                                cursorColor: AppStyle.primary,
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  disabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  contentPadding: EdgeInsets.zero,
+                                  hintText: input?.placeholder ?? '',
+                                  hintStyle: TextStyle(
+                                    fontSize: 15.sp,
+                                    color: AppStyle.white.withOpacity(0.45),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 14.h),
-                      Row(
-                        children: [
-                          if (widget.leading != null) widget.leading!,
-                          if (widget.target != null) ...[
-                            SizedBox(width: 8.r),
-                            _TargetChip(target: widget.target!),
+                            for (final action in widget.actions)
+                              _NavActionButton(action: action, compact: true),
+                            // Send joins the control row rather than sitting
+                            // inside the text, so the block keeps clean lines.
+                            if (enabled && _hasText)
+                              _NavActionButton(
+                                compact: true,
+                                action: FloatingNavAction(
+                                  icon: Remix.arrow_up_line,
+                                  label: input.placeholder,
+                                  active: true,
+                                  onTap: _submit,
+                                ),
+                              ),
                           ],
-                          for (final action in widget.leadingActions)
-                            _NavActionButton(action: action, compact: true),
-                          const Spacer(),
-                          for (final action in widget.actions)
-                            _NavActionButton(action: action, compact: true),
-                          // Send joins the control row rather than sitting
-                          // inside the text, so the block keeps clean lines.
-                          if (enabled && _hasText)
-                            _NavActionButton(
-                              compact: true,
-                              action: FloatingNavAction(
-                                icon: Remix.arrow_up_line,
-                                label: input.placeholder,
-                                active: true,
-                                onTap: _submit,
+                        )
+                      else ...[
+                        Row(
+                          children: [
+                            if (input != null && !input.enabled)
+                              Padding(
+                                padding: EdgeInsets.only(right: 8.r),
+                                child: Icon(
+                                  Remix.lock_line,
+                                  size: 17.r,
+                                  color: AppStyle.white.withOpacity(0.42),
+                                ),
+                              ),
+                            Expanded(
+                              child: TextField(
+                                key: _fieldKey,
+                                controller: _controller,
+                                focusNode: _focus,
+                                enabled: enabled,
+                                minLines: 1,
+                                maxLines: 4,
+                                textInputAction: TextInputAction.send,
+                                onSubmitted: (_) => _submit(),
+                                style: TextStyle(
+                                  fontSize: 15.sp,
+                                  color: AppStyle.white,
+                                ),
+                                cursorColor: AppStyle.primary,
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  disabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  contentPadding: EdgeInsets.zero,
+                                  hintText: input?.placeholder ?? '',
+                                  hintStyle: TextStyle(
+                                    fontSize: 15.sp,
+                                    color: AppStyle.white.withOpacity(0.45),
+                                  ),
+                                ),
                               ),
                             ),
-                        ],
-                      ),
+                          ],
+                        ),
+                        SizedBox(height: 14.h),
+                        Row(
+                          children: [
+                            if (widget.leading != null) widget.leading!,
+                            if (widget.target != null) ...[
+                              SizedBox(width: 8.r),
+                              _TargetChip(target: widget.target!),
+                            ],
+                            for (final action in widget.leadingActions)
+                              _NavActionButton(action: action, compact: true),
+                            const Spacer(),
+                            for (final action in widget.actions)
+                              _NavActionButton(action: action, compact: true),
+                            // Send joins the control row rather than sitting
+                            // inside the text, so the block keeps clean lines.
+                            if (enabled && _hasText)
+                              _NavActionButton(
+                                compact: true,
+                                action: FloatingNavAction(
+                                  icon: Remix.arrow_up_line,
+                                  label: input.placeholder,
+                                  active: true,
+                                  onTap: _submit,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -1098,24 +1173,29 @@ class _NavActionButton extends StatelessWidget {
       color: fill,
       shape: text != null
           ? StadiumBorder(
-              side: action.color != null || action.danger || action.active || compact
+              side:
+                  action.color != null ||
+                      action.danger ||
+                      action.active ||
+                      compact
                   ? BorderSide.none
                   : BorderSide(color: AppStyle.white.withOpacity(0.22)),
             )
-          : action.color != null ||
-              action.danger ||
-              action.active ||
-              compact
+          : action.color != null || action.danger || action.active || compact
           ? const CircleBorder()
           : CircleBorder(
               side: BorderSide(color: AppStyle.white.withOpacity(0.22)),
             ),
       child: InkWell(
-        customBorder: text != null ? const StadiumBorder() : const CircleBorder(),
+        customBorder: text != null
+            ? const StadiumBorder()
+            : const CircleBorder(),
         onTap: enabled ? action.onTap : null,
         onLongPress: enabled ? (onLongPress ?? action.onLongPress) : null,
         child: Padding(
-          padding: text != null ? EdgeInsets.symmetric(horizontal: 12.r, vertical: 9.r) : EdgeInsets.all(9.r),
+          padding: text != null
+              ? EdgeInsets.symmetric(horizontal: 12.r, vertical: 9.r)
+              : EdgeInsets.all(9.r),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
@@ -1130,7 +1210,9 @@ class _NavActionButton extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w600,
-                        color: enabled ? AppStyle.white : AppStyle.white.withOpacity(0.38),
+                        color: enabled
+                            ? AppStyle.white
+                            : AppStyle.white.withOpacity(0.38),
                       ),
                     ),
                   ),

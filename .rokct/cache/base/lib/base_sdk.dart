@@ -43,6 +43,7 @@ export 'src/presentation/theme/app_theme.dart';
 export 'src/presentation/components/app_sheet.dart';
 export 'src/presentation/components/new_version_sheet.dart';
 export 'src/presentation/components/glance_card.dart';
+export 'src/presentation/components/bubble_border.dart';
 export 'src/presentation/components/expandable_content.dart';
 export 'src/presentation/components/blur_wrap.dart';
 export 'src/presentation/components/return_to_launcher_scope.dart';
@@ -68,8 +69,6 @@ export 'src/presentation/components/category_tab_bar_item.dart';
 export 'src/presentation/components/custom_date_picker.dart';
 export 'src/presentation/components/filter_screen.dart';
 export 'src/presentation/components/helper/common_image.dart';
-export 'src/presentation/components/helper/modal_drag.dart';
-export 'src/presentation/components/helper/modal_wrap.dart';
 export 'src/presentation/components/helper/shop_bordered_avatar.dart';
 export 'src/presentation/components/loading/loading_list.dart';
 export 'src/presentation/components/loading/tab_bar_loading.dart';
@@ -160,6 +159,7 @@ export 'src/services/restore_credential_service.dart';
 // Shared sign-in between same-key fleet apps (transport; auth_sdk plugs
 // in what is handed over).
 export 'src/services/session_handoff.dart';
+export 'src/services/incoming_links.dart';
 export 'src/services/storage_keys.dart';
 export 'src/services/tr_keys.dart';
 export 'src/services/bundled_translations.dart';

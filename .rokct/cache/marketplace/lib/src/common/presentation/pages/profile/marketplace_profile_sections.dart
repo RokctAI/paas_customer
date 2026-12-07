@@ -769,14 +769,11 @@ class _MarketplaceProfileTileGridState
               icon: Remix.logout_box_r_line,
               title: AppHelpers.getTranslation(TrKeys.deleteAccount),
               onTap: () {
-                AppHelpers.showAlertDialog(
-                  context: context,
-                  child: DeleteScreen(
+                showAppSheet<void>(context, (_) => DeleteScreen(
                     isDeleteAccount: true,
                     onDelete:
                         MarketplaceNotificationsAction.cancelNotificationTimer,
-                  ),
-                );
+                  ));
               },
               // Danger tile: a translucent red tint reads over both the
               // light and dark page surfaces, and AppStyle.red (the

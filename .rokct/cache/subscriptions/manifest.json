@@ -1,6 +1,7 @@
 {
   "name": "subscriptions_sdk",
-  "version": "1.8.1",
+  "version": "1.9.0",
+  "_comment_version_1_9_0": "1.8.1 -> 1.9.0: Every AppHelpers.showAlertDialog call opens showAppSheet directly; base_sdk 1.125.0 deletes showAlertDialog (no aliases). Same look.",
   "boot_hooks": [
     {
       "id": "subscriptions-en-bundled-translations",

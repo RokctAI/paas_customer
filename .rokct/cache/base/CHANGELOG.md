@@ -1,3 +1,13 @@
+## 1.125.0
+
+* refactor(sheets): `AppHelpers.showAlertDialog` is deleted too; its callers (no-connection page and dialog, view map, profile page) call `showAppSheet`.
+
+* refactor(sheets): the old modal shells are gone; every sheet opens through `showAppSheet` (app_sheet.dart). Deleted: `AppHelpers.showCustomModalBottomSheet`, `AppHelpers.showCustomModalBottomDragSheet` (and their private `_anchorSheetToEnd`, `_sheetMaxHeight`, `_ThemedSheetSurface`), `ModalWrap`, `ModalDrag`, `AppBarBottomSheet`. `FilterScreen` returns its content alone (no frosted `ModalWrap`, no `ModalDrag`) for `showAppSheet`. Breaking for callers of the deleted names: agent 1.114.0 / lms 1.90.0, delivery 1.38.0 and corporate polaris/revenue move off them first.
+
+## 1.124.0
+
+* feat(links): `IncomingLinks` (exported) hands links that open the app to the SDK that owns them. An SDK calls `IncomingLinks.listen(action, onLink)`; the action is a custom scheme's host (`usesticks://link-workspace`) or an https link's first path segment. A link that cold-started the app is held until its listener arrives. `IncomingLinks.registerScheme(scheme)` registers a custom scheme for the Windows user (HKCU, no admin). The app template's `main()` calls `IncomingLinks.start()` first. New dependency: `app_links: ^7.0.0`. Android scheme filters stay with the owning SDK (an `<activity-alias>` to `.MainActivity` in its manifest `host_integration`). Windows: a link opened while the app already runs starts a second window until the runner forwards it (`SendAppLinkToInstance` in `windows/runner/main.cpp`).
+
 ## 1.123.0
 
 - feat: the delete-account sheet, the edit-profile phone and date sheets, the iOS time picker (was a Cupertino popup) and AppHelpers.openDialog open through base_sdk's shared app sheet (showAppSheet, app_sheet.dart) instead of showCustomModalBottomSheet / showModalBottomSheet / showDialog (Ray, 29 Nov: no old-style modals).

@@ -1,3 +1,7 @@
+## 1.9.0
+
+- Every AppHelpers.showAlertDialog call opens showAppSheet directly; base_sdk 1.125.0 deletes showAlertDialog (no aliases). Same look.
+
 # Changelog
 
 ## 1.8.1

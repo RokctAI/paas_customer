@@ -13,6 +13,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import 'package:flutter/material.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:remixicon/remixicon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -197,9 +198,7 @@ class _SavedCardsWidgetState extends ConsumerState<SavedCardsWidget> {
   }
 
   void _confirmDeleteCard(SavedCardModel card) {
-    AppHelpers.showAlertDialog(
-      context: context,
-      child: Column(
+    showAppSheet<void>(context, (_) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
@@ -227,8 +226,7 @@ class _SavedCardsWidgetState extends ConsumerState<SavedCardsWidget> {
             },
           ),
         ],
-      ),
-    );
+      ));
   }
 
   @override

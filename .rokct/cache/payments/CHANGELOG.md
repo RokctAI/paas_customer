@@ -1,3 +1,7 @@
+## 1.5.0
+
+- Every AppHelpers.showAlertDialog call opens showAppSheet directly; base_sdk 1.125.0 deletes showAlertDialog (no aliases). Same look.
+
 ## 1.4.1
 
 - feat(i18n): Afrikaans copy for 1 translation keys this SDK uses and English copy for 1, so both languages are complete. No behaviour change in English except proper wording where a key was humanized.

@@ -28,6 +28,9 @@ import 'package:base_sdk/src/presentation/adaptive/orientation.dart';
 // SystemChrome call below, so the import must be static, not left to
 // the generated wiring blocks (no SDK is obliged to inject it).
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
+// Links that open the app (App Links, custom schemes): listening starts first
+// so the link that cold-started the app is held for the SDK that owns it.
+import 'package:base_sdk/src/services/incoming_links.dart';
 import 'package:${package}/presentation/app_widget.dart';
 // auto_route and the host app_router are NOT imported statically: the only
 // code that references them is injected (app_routes bodies use
@@ -49,6 +52,7 @@ import 'package:${package}/presentation/app_widget.dart';
 
 void main() async {
   final WidgetsBinding binding = WidgetsFlutterBinding.ensureInitialized();
+  IncomingLinks.start();
 
   // Release builds print nothing through debugPrint (Ray, 2026-09-24): the
   // calls stay in the code for debug and profile, but in production they are

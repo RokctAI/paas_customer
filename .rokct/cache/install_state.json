@@ -1,9 +1,9 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.123.0",
+      "version": "1.125.0",
       "files": {
-        "lib/main.dart": "92423f25fa33333d67d8bd380b35d328cc5350033e61f0b750952a6d51641c34",
+        "lib/main.dart": "0fa31440977f693d89eb723c2a95dc46bbe92e5c2aa51fa6f330211c976df6b5",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
         "lib/core/presentation/routes/app_router.dart": "7e7c72675c4a414818d0bed611623aa3248fc2ae3d264fe8fbed6f64bfd7c82c",
         "lib/core/presentation/routes/route_pages.dart": "fa862244b5c0344a8e25a061d4957e5af4792cdd9483b4bf63d041fa4fda105e",
@@ -349,7 +349,7 @@
       }
     },
     "marketplace_sdk": {
-      "version": "1.18.0",
+      "version": "1.19.0",
       "files": {
         "lib/presentation/routes/marketplace_route_pages.dart": "ba5b8dfae45b0ee10314f84d9b0adcabbccc9569a8a3f49ea1102c2ceb12d1d6"
       },
@@ -815,7 +815,7 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.42.0",
+      "version": "1.43.0",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
         "lib/presentation/routes/merchants_customer_route_pages.dart": "ac1b13e9eb84118eb5a93057ad50a81cc7ad76c5926aa70d075bb9f0013e0749",
@@ -924,7 +924,7 @@
       ]
     },
     "products_sdk": {
-      "version": "1.15.0",
+      "version": "1.16.0",
       "files": {
         "assets/demo/products/api.brand.get_brand_by_uuid.json": "2f572655239beaef3a4258dca9213d201ad23d9092a8d44e9251e68daad92fbb",
         "assets/demo/products/api.brand.get_brands.json": "e6d9aceed478a49c043f14905a208bf587418015ae67925eef65f7d7f07631ea",
@@ -999,7 +999,7 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.35.0",
+      "version": "1.36.0",
       "files": {
         "lib/presentation/routes/orders_customer_route_pages.dart": "e7efc193822c6bca4b3e30eb583d3755fc1cf886b4df68c20f230151997c9bec"
       },
@@ -1323,7 +1323,7 @@
       }
     },
     "payments_sdk": {
-      "version": "1.4.1",
+      "version": "1.5.0",
       "files": {},
       "routes": [],
       "app_routes": [],
@@ -1386,7 +1386,7 @@
       }
     },
     "delivery_sdk": {
-      "version": "1.37.0",
+      "version": "1.38.1",
       "files": {
         "assets/svg/balance.svg": "6f17d12b29de8e5500bc445ee89eec5c1fc8830cea42711af9bf80975e6b79ce",
         "assets/image/my_location.png": "0e6b49eb78d1f74ac96ac24ce39f834105ce68e361c302038ba9cefdcd926126",
@@ -1509,7 +1509,7 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.24.0",
+      "version": "1.24.1",
       "files": {
         "assets/demo/comms/api.notification.read_all_notifications.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
         "assets/demo/comms/api.notification.get_notification_count.json": "7f5fe0c8c47d512222153d9e5f72618d2952b88439c3b121ff492a8f02469314",
@@ -2007,28 +2007,28 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.123.0",
-      "hash": "6dbac082a1899bab"
+      "version": "1.125.0",
+      "hash": "59f8f28541040c1b"
     },
     "comms": {
-      "version": "1.24.0",
-      "hash": "77466d9a8eeb2643"
+      "version": "1.24.1",
+      "hash": "7cbceab3833979f7"
     },
     "marketplace": {
-      "version": "1.18.0",
-      "hash": "23af362f7b7bfbab"
+      "version": "1.19.0",
+      "hash": "689dfba0e4208f3d"
     },
     "merchants": {
-      "version": "1.42.0",
-      "hash": "a00078d17385c7b9"
+      "version": "1.43.0",
+      "hash": "5b42d160a3911f0b"
     },
     "products": {
-      "version": "1.15.0",
-      "hash": "912c20f0f02de82f"
+      "version": "1.16.0",
+      "hash": "fda09e766221ab87"
     },
     "orders": {
-      "version": "1.35.0",
-      "hash": "ce234b86236b6106"
+      "version": "1.36.0",
+      "hash": "727063426a10279d"
     },
     "promotions": {
       "version": "1.4.2",
@@ -2055,12 +2055,12 @@
       "hash": "6e41c7d28959edb0"
     },
     "payments": {
-      "version": "1.4.1",
-      "hash": "08a9da6856a5c560"
+      "version": "1.5.0",
+      "hash": "144a45e2fa83b0fa"
     },
     "delivery": {
-      "version": "1.37.0",
-      "hash": "808bd0393bd17013"
+      "version": "1.38.1",
+      "hash": "4e9bd97486b8ca19"
     },
     "map": {
       "version": "1.6.0",
@@ -2091,8 +2091,8 @@
       "hash": "564e4fbd700b9b5f"
     },
     "subscriptions": {
-      "version": "1.8.1",
-      "hash": "4713f6f1a58ad018"
+      "version": "1.9.0",
+      "hash": "b2a8362a7a908906"
     }
   }
 }

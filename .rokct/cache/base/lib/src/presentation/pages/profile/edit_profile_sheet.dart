@@ -58,9 +58,10 @@ import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 /// sheet chrome, light-only `bgGrey`@96% as shipped, now resolves the
 /// dark equivalent from the inherited theme's brightness; and the icon set is
 /// base_sdk's `remixicon` (the glyph is unchanged: `Remix.pencil_line`).
-/// Present it with `AppHelpers.showCustomModalBottomDragSheet(...,
-/// modal: (c) => EditProfileScreen(controller: c))` — the same call the
-/// customer app ships.
+/// Present it in the shared sheet: `showAppSheet(context, (_) =>
+/// DraggableScrollableSheet(expand: false, initialChildSize: .9,
+/// maxChildSize: .9, builder: (_, c) => EditProfileScreen(controller: c)),
+/// scroll: false)`.
 class EditProfileScreen extends ConsumerStatefulWidget {
   final ScrollController controller;
 

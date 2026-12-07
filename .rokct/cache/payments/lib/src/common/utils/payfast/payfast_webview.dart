@@ -14,6 +14,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:remixicon/remixicon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -211,9 +212,7 @@ class _PayFastWebViewState extends State<PayFastWebView> {
           icon: const Icon(Remix.arrow_left_line, color: AppStyle.black),
           onPressed: () {
             // Confirm before closing the payment
-            AppHelpers.showAlertDialog(
-              context: context,
-              child: Column(
+            showAppSheet<void>(context, (_) => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
@@ -248,8 +247,7 @@ class _PayFastWebViewState extends State<PayFastWebView> {
                     },
                   ),
                 ],
-              ),
-            );
+              ));
           },
         ),
       ),

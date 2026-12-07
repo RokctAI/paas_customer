@@ -128,12 +128,9 @@ class _SubscriptionsPageState extends ConsumerState<ManagerSubscriptionsPage> {
     notifier.fetchPayments(context: context);
     notifier.selectSubscribe(index: index);
     if (onePlane) {
-      AppHelpers.showAlertDialog(
-        context: context,
-        child: PaymentDialog(
+      showAppSheet<void>(context, (_) => PaymentDialog(
           onPaid: () => notifier.fetchSubscriptions(isRefresh: true),
-        ),
-      );
+        ));
     } else {
       setState(() => _paymentOpen = true);
     }
