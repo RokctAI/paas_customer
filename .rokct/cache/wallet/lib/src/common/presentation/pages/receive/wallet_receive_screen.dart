@@ -30,10 +30,11 @@ import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/local_storage.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
 import 'package:base_sdk/src/presentation/components/keyboard_dismisser.dart';
-import 'package:base_sdk/src/presentation/components/title_icon.dart';
 import 'package:base_sdk/src/presentation/theme/theme.dart';
 
 import 'package:wallet_sdk/src/common/utils/wallet_currency.dart';
+import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// CashSend/eWallet-style receive flow: the receiver picks an amount, the
 /// backend mints a single-use 6-digit claim code, and the receiver hands the
@@ -174,14 +175,8 @@ class _WalletReceiveScreenState extends ConsumerState<WalletReceiveScreen> {
     return Directionality(
       textDirection: isLtr ? TextDirection.ltr : TextDirection.rtl,
       child: KeyboardDismisser(
+        // The shared sheet paints the paper (light or dark) and its corners.
         child: Container(
-          decoration: BoxDecoration(
-            color: AppStyle.bgGrey.withValues(alpha: 0.96),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r),
-              topRight: Radius.circular(16.r),
-            ),
-          ),
           width: double.infinity,
           constraints: BoxConstraints(
             maxHeight: MediaQuery.of(context).size.height * 0.8,
@@ -193,24 +188,8 @@ class _WalletReceiveScreenState extends ConsumerState<WalletReceiveScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  8.verticalSpace,
-                  Center(
-                    child: Container(
-                      height: 4.h,
-                      width: 48.w,
-                      decoration: BoxDecoration(
-                        color: AppStyle.dragElement,
-                        borderRadius: BorderRadius.all(Radius.circular(40.r)),
-                      ),
-                    ),
-                  ),
-                  24.verticalSpace,
-                  TitleAndIcon(
-                    title: AppHelpers.getTranslation('receive_from_a_friend'),
-                    paddingHorizontalSize: 0,
-                    titleSize: 18,
-                  ),
-                  24.verticalSpace,
+                  const SizedBox(height: 4),
+                  AppSheetHead(icon: Remix.download_2_line, title: AppHelpers.getTranslation('receive_from_a_friend')),
                   if (_claimCode == null)
                     _buildAmountForm()
                   else

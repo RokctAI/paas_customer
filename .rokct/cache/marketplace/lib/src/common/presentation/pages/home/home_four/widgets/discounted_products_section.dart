@@ -19,12 +19,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:base_sdk/src/application/shop_order/shop_order_provider.dart';
 
-import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/domain/interface/product_detail_sheet.dart';
 import 'package:get_it/get_it.dart';
 import 'package:base_sdk/src/utils/products/brand_utils.dart';
 import 'package:base_sdk/src/utils/products/product_card.dart';
 import 'package:base_sdk/src/utils/products/product_utils.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class DiscountedProductsSection extends ConsumerWidget {
   final List<ProductData> products;
@@ -130,18 +130,12 @@ class DiscountedProductsSection extends ConsumerWidget {
   void _openProductDetail(BuildContext context, ProductData product) {
     if (!GetIt.instance.isRegistered<ProductDetailSheet>()) return;
     final sheet = GetIt.instance.get<ProductDetailSheet>();
-    AppHelpers.showCustomModalBottomDragSheet(
-      context: context,
-      modal: (c) => sheet.build(
+    showAppSheet(context, (_) => DraggableScrollableSheet(expand: false, initialChildSize: 0.9, maxChildSize: 0.9, builder: (_, sheetScroll) => ((c) => sheet.build(
         context,
         controller: c,
         data: product,
         cartId: cartId,
-      ),
-      isDarkMode: Theme.of(context).brightness == Brightness.dark,
-      isDrag: true,
-      radius: 16,
-    );
+      ))(sheetScroll)), scroll: false);
   }
 
   // Function to check if a product has simple options,

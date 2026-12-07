@@ -1,3 +1,7 @@
+## 1.4.0
+
+- feat: every sheet and question (customer reservation cancel) opens through base_sdk's shared app sheet (showAppSheet / askAppConfirm, app_sheet.dart) in the app's own light and dark colours; the old showCustomModalBottomSheet / showCustomModalBottomDragSheet calls, AlertDialogs and ModalWrap / ModalDrag shells are gone (Ray, 29 Nov: no old-style modals). Needs base_sdk 1.118.2.
+
 ## 1.3.0
 
 - feat: manager booking field prompts and confirms use the shared app sheet (no AlertDialog). Needs base_sdk 1.118.2.

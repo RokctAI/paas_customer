@@ -28,6 +28,7 @@ import 'package:base_sdk/src/presentation/theme/theme.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/widgets/wallet_receive_screen.dart';
 import 'package:remixicon/remixicon.dart';
 import 'package:base_sdk/src/presentation/components/loading.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 // [refork] embed via EmbeddedWidgets
 
 // [refork] embed via EmbeddedWidgets
@@ -110,15 +111,11 @@ class _WalletTopUpScreenState extends ConsumerState<WalletTopUpScreen> {
   // Opens the receive-from-a-friend sheet on top of this one (same modal
   // pattern the profile entry points use for this sheet itself).
   void _openReceiveFromFriend() {
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: ProviderScope(
+    showAppSheet(context, (_) => ProviderScope(
         child: Consumer(
           builder: (context, ref, _) => const WalletReceiveScreen(),
         ),
-      ),
-      isDarkMode: Theme.of(context).brightness == Brightness.dark,
-    );
+      ), scroll: false);
   }
 
   // Process top-up with the selected saved card, named by its docname.

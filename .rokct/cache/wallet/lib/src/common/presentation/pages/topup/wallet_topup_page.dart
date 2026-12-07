@@ -81,6 +81,7 @@ import 'package:wallet_sdk/src/common/translations/wallet_translations.dart';
 import 'package:wallet_sdk/src/common/utils/wallet_currency.dart';
 
 import 'package:base_sdk/src/presentation/components/loading.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 const GuideDefinition walletTopUpGuide = GuideDefinition(
   id: 'wallet.topup',
   steps: [
@@ -125,11 +126,7 @@ class WalletTopUpPage extends ConsumerStatefulWidget {
 
   /// Opens the top-up flow as a modal bottom sheet over [context].
   static void showAsSheet(BuildContext context) {
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: const WalletTopUpPage(asSheet: true),
-      paddingTop: 100,
-    );
+    showAppSheet(context, (_) => const WalletTopUpPage(asSheet: true), scroll: false);
   }
 
   @override
@@ -252,15 +249,11 @@ class _WalletTopUpPageState extends ConsumerState<WalletTopUpPage> {
   // Opens the receive-from-a-friend claim-code sheet on top of this page
   // (the donor's modal pattern).
   void _openReceiveFromFriend() {
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: ProviderScope(
+    showAppSheet(context, (_) => ProviderScope(
         child: Consumer(
           builder: (context, ref, _) => const WalletReceiveScreen(),
         ),
-      ),
-      isDarkMode: AppStyle.isDark,
-    );
+      ), scroll: false);
   }
 
   double? _validAmount() {
@@ -734,14 +727,8 @@ class _WalletTopUpPageState extends ConsumerState<WalletTopUpPage> {
   /// the title in the sheet, and the keyboard inset so the amount field
   /// stays above the keyboard.
   Widget _sheet(Widget content) {
+    // The shared sheet paints the paper (light or dark) and its corners.
     return Container(
-      decoration: BoxDecoration(
-        color: AppStyle.surfaceFor(Theme.of(context).brightness),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16.r),
-          topRight: Radius.circular(16.r),
-        ),
-      ),
       width: double.infinity,
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -749,23 +736,11 @@ class _WalletTopUpPageState extends ConsumerState<WalletTopUpPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          8.verticalSpace,
-          Container(
-            height: 4.h,
-            width: 48.w,
-            decoration: BoxDecoration(
-              color: AppStyle.dragElement,
-              borderRadius: BorderRadius.all(Radius.circular(40.r)),
-            ),
-          ),
-          16.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: TitleAndIcon(
+            child: AppSheetHead(
+              icon: Remix.wallet_3_line,
               title: AppHelpers.getTranslation(TrKeys.topUpWallet),
-              paddingHorizontalSize: 0,
-              titleSize: 18,
-              titleColor: AppStyle.textPrimary,
             ),
           ),
           Flexible(child: SafeArea(top: false, child: content)),

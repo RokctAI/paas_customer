@@ -1,7 +1,7 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.122.0",
+      "version": "1.123.0",
       "files": {
         "lib/main.dart": "92423f25fa33333d67d8bd380b35d328cc5350033e61f0b750952a6d51641c34",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
@@ -226,7 +226,9 @@
         "android/app/src/main/kotlin/com/app/demo/SessionHandoffActivity.kt": "3dd6b0050246ca766c13321dbb5d98702040f24698ab734fb20e7614b6e7c1ac",
         "android/app/src/main/kotlin/com/app/demo/SessionHandoffBridge.kt": "dce4b6c62147bfce895c9cae5570b8c2c756229700fcfa2cd3dd2d08b43a53e0",
         "android/app/src/main/res/drawable/splash_no_icon.xml": "158735d7d563198af387803ad38ceda355e37bbc65924d36a499f12a4850f969",
-        "android/app/src/main/res/values-night/colors.xml": "7326730b7ad77f27409c3fac1737606fdaa3ba7733e738775f174d78fe18d4f3"
+        "android/app/src/main/res/values-night/colors.xml": "7326730b7ad77f27409c3fac1737606fdaa3ba7733e738775f174d78fe18d4f3",
+        "android/app/src/main/res/xml/apk_paths.xml": "03e7bcad16a925d2818fd5dffc3e07fe8984ce20e0bf490eb5ca8cdf9aa44727",
+        "android/app/src/main/kotlin/com/app/demo/ApkInstallBridge.kt": "a05bd244481040a27b5137b1d325a50821f4b547ea1fcb5d1c9a14d6926d4287"
       },
       "routes": [
         {
@@ -347,7 +349,7 @@
       }
     },
     "marketplace_sdk": {
-      "version": "1.17.9",
+      "version": "1.18.0",
       "files": {
         "lib/presentation/routes/marketplace_route_pages.dart": "ba5b8dfae45b0ee10314f84d9b0adcabbccc9569a8a3f49ea1102c2ceb12d1d6"
       },
@@ -635,7 +637,7 @@
       }
     },
     "auth_sdk": {
-      "version": "1.26.5",
+      "version": "1.27.0",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "87b5d1dbc3f0f9417db5289be2c1ebbcb7dfecf1638f348b6f5ee1581f7ce4d2",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -813,7 +815,7 @@
       ]
     },
     "merchants_sdk": {
-      "version": "1.41.0",
+      "version": "1.42.0",
       "files": {
         "assets/audio/notification.wav": "9d62af6f1c8df010941d1daa17162175d87293bd78371c787803b5a11f95cb9d",
         "lib/presentation/routes/merchants_customer_route_pages.dart": "ac1b13e9eb84118eb5a93057ad50a81cc7ad76c5926aa70d075bb9f0013e0749",
@@ -922,7 +924,7 @@
       ]
     },
     "products_sdk": {
-      "version": "1.14.0",
+      "version": "1.15.0",
       "files": {
         "assets/demo/products/api.brand.get_brand_by_uuid.json": "2f572655239beaef3a4258dca9213d201ad23d9092a8d44e9251e68daad92fbb",
         "assets/demo/products/api.brand.get_brands.json": "e6d9aceed478a49c043f14905a208bf587418015ae67925eef65f7d7f07631ea",
@@ -997,7 +999,7 @@
       ]
     },
     "orders_sdk": {
-      "version": "1.33.0",
+      "version": "1.35.0",
       "files": {
         "lib/presentation/routes/orders_customer_route_pages.dart": "e7efc193822c6bca4b3e30eb583d3755fc1cf886b4df68c20f230151997c9bec"
       },
@@ -1232,7 +1234,7 @@
       "boot_hooks": []
     },
     "wallet_sdk": {
-      "version": "1.11.0",
+      "version": "1.12.0",
       "files": {
         "lib/presentation/routes/wallet_route_pages.dart": "86d07bc5c2e239b713c49a9caa4f2dc6007ec1e20aa9519aeb960f3fcc8ee5a7",
         "assets/demo/wallet/api.user.get_wallet_history.json": "0041f5565b4da148f0eef8d8dbc96946fc8c71c4b1ddf4e1ddce4e9912d44e26"
@@ -1384,7 +1386,7 @@
       }
     },
     "delivery_sdk": {
-      "version": "1.35.1",
+      "version": "1.37.0",
       "files": {
         "assets/svg/balance.svg": "6f17d12b29de8e5500bc445ee89eec5c1fc8830cea42711af9bf80975e6b79ce",
         "assets/image/my_location.png": "0e6b49eb78d1f74ac96ac24ce39f834105ce68e361c302038ba9cefdcd926126",
@@ -1507,7 +1509,7 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.23.7",
+      "version": "1.24.0",
       "files": {
         "assets/demo/comms/api.notification.read_all_notifications.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
         "assets/demo/comms/api.notification.get_notification_count.json": "7f5fe0c8c47d512222153d9e5f72618d2952b88439c3b121ff492a8f02469314",
@@ -1701,7 +1703,7 @@
       "boot_hooks": []
     },
     "map_sdk": {
-      "version": "1.5.2",
+      "version": "1.6.0",
       "files": {
         "lib/presentation/routes/map_route_pages.dart": "40d4309147726738a018def95efb9f3e16815684c55ac631f0559b74dfef4a50",
         "assets/demo/map/api.poi.get_customer_pois.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
@@ -1788,7 +1790,7 @@
       ]
     },
     "loyalty_sdk": {
-      "version": "1.2.4",
+      "version": "1.3.0",
       "files": {},
       "routes": [],
       "app_routes": [],
@@ -1906,7 +1908,7 @@
       "boot_hooks": []
     },
     "booking_sdk": {
-      "version": "1.3.0",
+      "version": "1.4.0",
       "files": {
         "lib/presentation/pages/reservations/reservations_page.dart": "6a7a8ed2b06d4a188eaf8f760abfb400243ec1020ee05ca53582f2b93689274c",
         "lib/presentation/pages/reservations/new_reservation_page.dart": "02097acb2c0b7c58a74c8713810f35910f73e3419e0cedd2ec974419403ff7cb"
@@ -2005,40 +2007,40 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.122.0",
-      "hash": "49c36d0761c257c2"
+      "version": "1.123.0",
+      "hash": "6dbac082a1899bab"
     },
     "comms": {
-      "version": "1.23.7",
-      "hash": "c0d5590501b40f84"
+      "version": "1.24.0",
+      "hash": "77466d9a8eeb2643"
     },
     "marketplace": {
-      "version": "1.17.9",
-      "hash": "7ed32ec683f6d1e8"
+      "version": "1.18.0",
+      "hash": "23af362f7b7bfbab"
     },
     "merchants": {
-      "version": "1.41.0",
-      "hash": "3718ba36d476fbb0"
+      "version": "1.42.0",
+      "hash": "a00078d17385c7b9"
     },
     "products": {
-      "version": "1.14.0",
-      "hash": "9f25f5eb268e1fd6"
+      "version": "1.15.0",
+      "hash": "912c20f0f02de82f"
     },
     "orders": {
-      "version": "1.33.0",
-      "hash": "1785ab679bb124d9"
+      "version": "1.35.0",
+      "hash": "ce234b86236b6106"
     },
     "promotions": {
       "version": "1.4.2",
       "hash": "81f94a720e5af68c"
     },
     "loyalty": {
-      "version": "1.2.4",
-      "hash": "e363320501796768"
+      "version": "1.3.0",
+      "hash": "4db3cd5cdf5b15b1"
     },
     "auth": {
-      "version": "1.26.5",
-      "hash": "1a522c29cbd70a27"
+      "version": "1.27.0",
+      "hash": "aaeb33e380977e78"
     },
     "users": {
       "version": "1.5.4",
@@ -2049,20 +2051,20 @@
       "hash": "e8d5d2bacd7ec2dd"
     },
     "wallet": {
-      "version": "1.11.0",
-      "hash": "cfbb11b907b9f627"
+      "version": "1.12.0",
+      "hash": "6e41c7d28959edb0"
     },
     "payments": {
       "version": "1.4.1",
       "hash": "08a9da6856a5c560"
     },
     "delivery": {
-      "version": "1.35.1",
-      "hash": "2aabf462eee5dac8"
+      "version": "1.37.0",
+      "hash": "808bd0393bd17013"
     },
     "map": {
-      "version": "1.5.2",
-      "hash": "40fd2fb0807a2a2a"
+      "version": "1.6.0",
+      "hash": "2fe0417e4b657a32"
     },
     "corporate": {
       "version": "1.2.1",
@@ -2085,8 +2087,8 @@
       "hash": "c00e718e39b9e718"
     },
     "booking": {
-      "version": "1.3.0",
-      "hash": "61161ee88613644c"
+      "version": "1.4.0",
+      "hash": "564e4fbd700b9b5f"
     },
     "subscriptions": {
       "version": "1.8.1",

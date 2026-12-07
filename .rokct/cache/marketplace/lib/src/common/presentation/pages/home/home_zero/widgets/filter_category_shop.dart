@@ -27,6 +27,7 @@ import 'package:base_sdk/src/presentation/components/market_item.dart';
 import 'package:base_sdk/src/presentation/components/tab_bar_item.dart';
 import 'package:base_sdk/src/presentation/components/title_icon.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/home/home_zero/filter/filter_page.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class FilterCategoryShop extends StatelessWidget {
   final HomeState state;
@@ -61,28 +62,30 @@ class FilterCategoryShop extends StatelessWidget {
                   ? AnimationButtonEffect(
                       child: InkWell(
                         onTap: () {
-                          AppHelpers.showCustomModalBottomDragSheet(
-                            context: context,
-                            modal: (c) => FilterPage(
-                              controller: c,
-                              categoryId:
-                                  (state.selectIndexSubCategory != -1
-                                      ? (state
-                                            .categories[state
-                                                .selectIndexCategory]
-                                            .children?[state
-                                                .selectIndexSubCategory]
-                                            .id)
-                                      : state
-                                            .categories[state
-                                                .selectIndexCategory]
-                                            .id) ??
-                                  "",
+                          showAppSheet(
+                            context,
+                            (_) => DraggableScrollableSheet(
+                              expand: false,
+                              initialChildSize: 0.9,
+                              maxChildSize: 0.9,
+                              builder: (_, sheetScroll) => ((c) => FilterPage(
+                                controller: c,
+                                categoryId:
+                                    (state.selectIndexSubCategory != -1
+                                        ? (state
+                                              .categories[state
+                                                  .selectIndexCategory]
+                                              .children?[state
+                                                  .selectIndexSubCategory]
+                                              .id)
+                                        : state
+                                              .categories[state
+                                                  .selectIndexCategory]
+                                              .id) ??
+                                    "",
+                              ))(sheetScroll),
                             ),
-                            isDarkMode:
-                                Theme.of(context).brightness == Brightness.dark,
-                            isDrag: false,
-                            radius: 12,
+                            scroll: false,
                           );
                         },
                         child: Container(

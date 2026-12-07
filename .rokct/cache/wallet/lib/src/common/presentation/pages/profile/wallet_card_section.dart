@@ -41,6 +41,7 @@ import 'package:base_sdk/src/services/tr_keys.dart';
 
 import 'package:wallet_sdk/src/common/presentation/pages/send/wallet_send_screen.dart';
 import 'package:wallet_sdk/src/common/presentation/pages/topup/wallet_topup_page.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// Static configuration seam for the 'wallet.card' profile section.
 ///
@@ -133,17 +134,11 @@ class WalletProfileCard extends StatelessWidget {
   }
 
   void _openSendSheet(BuildContext context) {
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: ProviderScope(
+    showAppSheet(context, (_) => ProviderScope(
         child: Consumer(
           builder: (context, ref, _) => const WalletSendScreen(),
         ),
-      ),
-      // Follow the app's mode; the sheet reads the same brightness for
-      // its own fills and ink (Ray, 2026-09-23).
-      isDarkMode: Theme.of(context).brightness == Brightness.dark,
-    );
+      ), scroll: false);
   }
 
   @override

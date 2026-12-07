@@ -44,6 +44,7 @@ import 'package:marketplace_sdk/src/common/presentation/pages/profile/delete_scr
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/help_page.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/widgets/about_page.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/widgets/my_account.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// marketplace_sdk's sections for base_sdk's generic profile host
 /// ([GenericProfilePage] + [ProfileSectionRegistry]).
@@ -802,10 +803,7 @@ class _MarketplaceProfileTileGridState
       icon: Remix.bank_card_2_line,
       title: AppHelpers.getTranslation(TrKeys.cards),
       onTap: () {
-        AppHelpers.showCustomModalBottomSheet(
-          isDismissible: true,
-          context: context,
-          modal: EmbeddedWidgets.I.paymentScreen(
+        showAppSheet(context, (_) => EmbeddedWidgets.I.paymentScreen(
             tokenizeOnly: true,
             onPaymentComplete: (success) {
               Navigator.pop(context);
@@ -826,9 +824,7 @@ class _MarketplaceProfileTileGridState
                 );
               }
             },
-          ),
-          isDarkMode: isDarkMode,
-        );
+          ), scroll: false);
       },
     );
   }

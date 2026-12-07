@@ -25,6 +25,7 @@ import 'package:base_sdk/src/services/tr_keys.dart';
 import 'package:base_sdk/src/presentation/components/app_bars/common_app_bar.dart';
 import 'package:base_sdk/src/presentation/components/sellect_address_screen.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class AppBarHome extends StatelessWidget {
   final HomeState state;
@@ -41,13 +42,14 @@ class AppBarHome extends StatelessWidget {
             AppRoutes.I.pushViewMapRoute(context);
             return;
           }
-          AppHelpers.showCustomModalBottomSheet(
-            context: context,
-            modal: SelectAddressScreen(
+          showAppSheet(
+            context,
+            (_) => SelectAddressScreen(
               addAddress: () async {
                 await AppRoutes.I.pushViewMapRoute(context);
               },
             ),
+            scroll: false,
           );
         },
         child: Row(

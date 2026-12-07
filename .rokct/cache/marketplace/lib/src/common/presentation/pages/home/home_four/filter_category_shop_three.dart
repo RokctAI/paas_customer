@@ -31,6 +31,7 @@ import 'widgets/market_three_item.dart';
 import 'widgets/tab_bar_item_three.dart';
 import 'package:base_sdk/src/presentation/components/badges/empty_badge.dart';
 import 'package:base_sdk/src/navigation/app_routes.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class FilterCategoryShopThree extends StatelessWidget {
   final HomeState state;
@@ -65,30 +66,32 @@ class FilterCategoryShopThree extends StatelessWidget {
                   ? AnimationButtonEffect(
                       child: InkWell(
                         onTap: () {
-                          AppHelpers.showCustomModalBottomDragSheet(
-                            context: context,
-                            modal: (c) => FilterPage(
-                              controller: c,
-                              categoryId:
-                                  (state.selectIndexSubCategory != -1
-                                      ? (state
-                                            .categories[state
-                                                .selectIndexCategory]
-                                            .children?[state
-                                                .selectIndexSubCategory]
-                                            .id
-                                            ?.toString())
-                                      : state
-                                            .categories[state
-                                                .selectIndexCategory]
-                                            .id
-                                            ?.toString()) ??
-                                  "",
+                          showAppSheet(
+                            context,
+                            (_) => DraggableScrollableSheet(
+                              expand: false,
+                              initialChildSize: 0.9,
+                              maxChildSize: 0.9,
+                              builder: (_, sheetScroll) => ((c) => FilterPage(
+                                controller: c,
+                                categoryId:
+                                    (state.selectIndexSubCategory != -1
+                                        ? (state
+                                              .categories[state
+                                                  .selectIndexCategory]
+                                              .children?[state
+                                                  .selectIndexSubCategory]
+                                              .id
+                                              ?.toString())
+                                        : state
+                                              .categories[state
+                                                  .selectIndexCategory]
+                                              .id
+                                              ?.toString()) ??
+                                    "",
+                              ))(sheetScroll),
                             ),
-                            isDarkMode:
-                                Theme.of(context).brightness == Brightness.dark,
-                            isDrag: false,
-                            radius: 12,
+                            scroll: false,
                           );
                         },
                         child: Container(

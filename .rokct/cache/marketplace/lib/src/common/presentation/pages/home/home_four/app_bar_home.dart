@@ -30,6 +30,7 @@ import 'package:flutter/gestures.dart';
 import 'package:base_sdk/src/constants/app_constants.dart';
 import 'package:base_sdk/src/navigation/app_routes.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class AppBarHome extends ConsumerStatefulWidget {
   final HomeState state;
@@ -178,13 +179,14 @@ class _AppBarHomeState extends ConsumerState<AppBarHome>
                     AppRoutes.I.pushViewMapRoute(context);
                     return;
                   }
-                  AppHelpers.showCustomModalBottomSheet(
-                    context: context,
-                    modal: SelectAddressScreen(
+                  showAppSheet(
+                    context,
+                    (_) => SelectAddressScreen(
                       addAddress: () async {
                         await AppRoutes.I.pushViewMapRoute(context);
                       },
                     ),
+                    scroll: false,
                   );
                 },
                 child: Consumer(

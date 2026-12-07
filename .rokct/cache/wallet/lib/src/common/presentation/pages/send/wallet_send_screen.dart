@@ -32,11 +32,11 @@ import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/local_storage.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
 import 'package:base_sdk/src/presentation/components/keyboard_dismisser.dart';
-import 'package:base_sdk/src/presentation/components/title_icon.dart';
 import 'package:base_sdk/src/presentation/theme/theme.dart';
 
 import 'package:wallet_sdk/src/common/infrastructure/repositories/wallet_repository.dart';
 import 'package:wallet_sdk/src/common/utils/wallet_currency.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// CashSend/eWallet-style send flow. There is deliberately NO user search
 /// here (anti-enumeration): the sender either types the friend's full
@@ -282,16 +282,12 @@ class _WalletSendScreenState extends ConsumerState<WalletSendScreen> {
     return Directionality(
       textDirection: isLtr ? TextDirection.ltr : TextDirection.rtl,
       child: KeyboardDismisser(
+        // The shared sheet paints the paper (light or dark) and its corners.
         child: Container(
-          decoration: BoxDecoration(
-            color: AppStyle.surfaceFor(_b),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r),
-              topRight: Radius.circular(16.r),
-            ),
-          ),
           width: double.infinity,
-          height: MediaQuery.of(context).size.height * 0.7,
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.8,
+          ),
           child: SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -299,25 +295,8 @@ class _WalletSendScreenState extends ConsumerState<WalletSendScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  8.verticalSpace,
-                  Center(
-                    child: Container(
-                      height: 4.h,
-                      width: 48.w,
-                      decoration: BoxDecoration(
-                        color: AppStyle.dragElement,
-                        borderRadius: BorderRadius.all(Radius.circular(40.r)),
-                      ),
-                    ),
-                  ),
-                  24.verticalSpace,
-                  TitleAndIcon(
-                    title: AppHelpers.getTranslation(TrKeys.sendMoney),
-                    titleColor: _ink,
-                    paddingHorizontalSize: 0,
-                    titleSize: 18,
-                  ),
-                  24.verticalSpace,
+                  const SizedBox(height: 4),
+                  AppSheetHead(icon: Remix.send_plane_line, title: AppHelpers.getTranslation(TrKeys.sendMoney)),
                   if (_codeSentRecipientName == null) ...[
                     _buildModeToggle(),
                     24.verticalSpace,

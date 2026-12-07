@@ -23,6 +23,7 @@ import 'customer_subscriptions_repository.dart';
 import 'package:remixicon/remixicon.dart';
 
 import 'package:base_sdk/src/presentation/components/loading.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 const GuideDefinition loyaltyPlansGuide = GuideDefinition(id: 'loyalty.plans', steps: [GuideStep(id: 'loyalty.plans.subscribe', anchor: 'loyalty.plans.list', title: 'Choose a plan', body: 'Pick a plan and tap Subscribe.')]);
 
 String _t(String key) => AppHelpers.getTranslation(key);
@@ -150,16 +151,15 @@ class _CustomerPlansPageState extends State<CustomerPlansPage> {
 
   /// Asks how to pay; null when dismissed.
   Future<_MethodChoice?> _pickMethod({required String action, num? amount}) {
-    return showModalBottomSheet<_MethodChoice>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppStyle.surfaceFor(Theme.of(context).brightness),
-      builder: (context) => _MethodSheet(
+    return showAppSheet<_MethodChoice>(
+      context,
+      (context) => _MethodSheet(
         choices: _choices,
         balance: _balance,
         action: action,
         amount: amount,
       ),
+      scroll: false,
     );
   }
 
@@ -178,23 +178,15 @@ class _CustomerPlansPageState extends State<CustomerPlansPage> {
   }
 
   Future<void> _cancel() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        content: Text(_t(TrKeys.cancelSubscriptionQuestion)),
-        actions: [
-          TextButton(
-            key: const ValueKey('custsub.keep'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(_t(TrKeys.keepSubscription)),
-          ),
-          TextButton(
-            key: const ValueKey('custsub.confirm_cancel'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(_t(TrKeys.cancelSubscription)),
-          ),
-        ],
-      ),
+    final ok = await askAppConfirm(
+      context,
+      icon: Remix.close_circle_line,
+      tag: _t(TrKeys.cancelSubscription),
+      title: _t(TrKeys.cancelSubscriptionQuestion),
+      yes: _t(TrKeys.cancelSubscription),
+      no: _t(TrKeys.keepSubscription),
+      danger: true,
+      yesKey: const ValueKey('custsub.confirm_cancel'),
     );
     if (ok == true) await _run(_repo.cancel);
   }

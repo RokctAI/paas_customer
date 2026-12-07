@@ -61,6 +61,7 @@ import 'package:wallet_sdk/src/common/presentation/pages/cards/saved_cards_secti
 import 'package:wallet_sdk/src/common/presentation/pages/history/wallet_row_detail_sheet.dart';
 import 'package:wallet_sdk/src/common/presentation/pages/send/wallet_send_screen.dart';
 import 'package:wallet_sdk/src/common/presentation/pages/topup/wallet_topup_page.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 // Capitalize helper carried over from the donor.
 extension StringExtension on String {
@@ -132,15 +133,11 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
   void _openTopUp() => WalletTopUpPage.showAsSheet(context);
 
   void _openSendSheet() {
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: ProviderScope(
+    showAppSheet(context, (_) => ProviderScope(
         child: Consumer(
           builder: (context, ref, _) => const WalletSendScreen(),
         ),
-      ),
-      isDarkMode: AppStyle.isDark,
-    );
+      ), scroll: false);
   }
 
   void _openLoanSheet() {
@@ -153,10 +150,7 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
       debugPrint('==> loan screen unavailable: $e');
       return;
     }
-    AppHelpers.showCustomModalBottomSheet(
-      context: context,
-      modal: ProviderScope(child: loan),
-    );
+    showAppSheet(context, (_) => ProviderScope(child: loan), scroll: false);
   }
 
   @override

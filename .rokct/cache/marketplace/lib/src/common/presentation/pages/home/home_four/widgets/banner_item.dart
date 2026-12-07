@@ -18,11 +18,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/presentation/components/custom_network_image.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 
 import 'package:marketplace_sdk/src/common/presentation/pages/home/home_four/banner_screen.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 //import 'package:base_sdk/src/services/tr_keys.dart';
 
 class BannerItem extends StatelessWidget {
@@ -56,17 +56,14 @@ class BannerItem extends StatelessWidget {
           debugPrint('==> banner tap skipped: banner has no id');
           return;
         }
-        AppHelpers.showCustomModalBottomSheet(
-          context: context,
-          modal: BannerScreen(
+        showAppSheet(context, (_) => BannerScreen(
             isAds: isAds,
             bannerId: bannerId,
             image: banner.img ?? "",
             desc: banner.translation?.description ?? "",
             buttonText: banner.buttonText,
             list: banner.shops ?? [],
-          ),
-        );
+          ), scroll: false);
       },
       child: Stack(
         children: [

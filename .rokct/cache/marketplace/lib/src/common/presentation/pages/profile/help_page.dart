@@ -29,6 +29,7 @@ import 'package:base_sdk/src/presentation/components/app_bars/common_app_bar.dar
 import 'package:base_sdk/src/presentation/components/buttons/pop_button.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:remixicon/remixicon.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 @RoutePage()
 class HelpPage extends ConsumerStatefulWidget {
@@ -82,9 +83,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
                         return index != state.data?.data?.length
                             ? GestureDetector(
                                 onTap: () {
-                                  AppHelpers.showCustomModalBottomSheet(
-                                    context: context,
-                                    modal: Container(
+                                  showAppSheet(context, (_) => Container(
                                       decoration: BoxDecoration(
                                         color: AppStyle.bgGrey.withOpacity(
                                           0.96,
@@ -141,9 +140,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
                                           ],
                                         ),
                                       ),
-                                    ),
-                                    isDarkMode: Theme.of(context).brightness == Brightness.dark,
-                                  );
+                                    ), scroll: false);
                                 },
                                 child: Container(
                                   margin: EdgeInsets.only(bottom: 8.h),

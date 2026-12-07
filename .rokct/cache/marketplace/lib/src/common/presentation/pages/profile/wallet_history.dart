@@ -34,6 +34,7 @@ import 'package:base_sdk/src/presentation/theme/app_style.dart';
 // [refork] embed via EmbeddedWidgets
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/widgets/wallet_topup_screen.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/widgets/wallet_send_screen.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 // Add this extension for the capitalize method
 extension StringExtension on String {
@@ -108,16 +109,12 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                         titleColor: AppStyle.white,
                         titleSize: 12.sp,
                         onTap: () {
-                          AppHelpers.showCustomModalBottomSheet(
-                            context: context,
-                            modal: ProviderScope(
+                          showAppSheet(context, (_) => ProviderScope(
                               child: Consumer(
                                 builder: (context, ref, _) =>
                                     const WalletTopUpScreen(),
                               ),
-                            ),
-                            isDarkMode: (Theme.of(context).brightness == Brightness.dark),
-                          );
+                            ), scroll: false);
                         },
                       ),
                       5.horizontalSpace,
@@ -127,16 +124,12 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                         titleColor: AppStyle.white,
                         titleSize: 12.sp,
                         onTap: () {
-                          AppHelpers.showCustomModalBottomSheet(
-                            context: context,
-                            modal: ProviderScope(
+                          showAppSheet(context, (_) => ProviderScope(
                               child: Consumer(
                                 builder: (context, ref, _) =>
                                     const WalletSendScreen(),
                               ),
-                            ),
-                            isDarkMode: (Theme.of(context).brightness == Brightness.dark),
-                          );
+                            ), scroll: false);
                         },
                       ),
                       if (AppHelpers.getLendingEnabled()) ...[
@@ -147,16 +140,12 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                           titleColor: AppStyle.white,
                           titleSize: 12.sp,
                           onTap: () {
-                            AppHelpers.showCustomModalBottomSheet(
-                              context: context,
-                              modal: ProviderScope(
+                            showAppSheet(context, (_) => ProviderScope(
                                 child: Consumer(
                                   builder: (context, ref, _) =>
                                       EmbeddedWidgets.I.loanScreen(),
                                 ),
-                              ),
-                              isDarkMode: (Theme.of(context).brightness == Brightness.dark),
-                            );
+                              ), scroll: false);
                           },
                         ),
                       ],

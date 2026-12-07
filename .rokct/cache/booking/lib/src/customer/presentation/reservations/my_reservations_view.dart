@@ -13,6 +13,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import 'package:flutter/material.dart';
+import 'package:remixicon/remixicon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -31,6 +32,7 @@ import 'package:booking_sdk/src/common/booking_tr_keys.dart';
 import 'package:booking_sdk/src/common/infrastructure/models/booking_models.dart';
 import 'package:booking_sdk/src/common/presentation/reservation_widgets.dart';
 import 'package:booking_sdk/src/customer/application/my_reservations/my_reservations_provider.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 /// The customer's reservations (`/reservations`): what paas_customer used
 /// to hand off to `{webUrl}/reservations` in a web view. Signed-out users
@@ -58,38 +60,17 @@ class _MyReservationsViewState extends ConsumerState<MyReservationsView> {
   }
 
   Future<void> _confirmCancel(ReservationData r) async {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: isDark ? AppStyle.mainBackDark : AppStyle.white,
-        title: Text(
-          AppHelpers.getTranslation(BookingTrKeys.cancelThisReservation),
-          style: AppStyle.interSemi(
-            size: 16,
-            color: isDark ? AppStyle.white : AppStyle.black,
-          ),
-        ),
-        content: Text(
-          '${r.tableId}\n${reservationWhen(r)}',
-          style: AppStyle.interNormal(size: 14, color: AppStyle.textGrey),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(AppHelpers.getTranslation(TrKeys.back)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(
-              AppHelpers.getTranslation(BookingTrKeys.cancelReservation),
-              style: AppStyle.interSemi(size: 14, color: AppStyle.red),
-            ),
-          ),
-        ],
-      ),
+    final ok = await askAppConfirm(
+      context,
+      icon: Remix.calendar_close_line,
+      tag: AppHelpers.getTranslation(BookingTrKeys.cancelReservation),
+      title: AppHelpers.getTranslation(BookingTrKeys.cancelThisReservation),
+      sub: '${r.tableId}\n${reservationWhen(r)}',
+      yes: AppHelpers.getTranslation(BookingTrKeys.cancelReservation),
+      no: AppHelpers.getTranslation(TrKeys.back),
+      danger: true,
     );
-    if (ok != true || !mounted) return;
+    if (!ok || !mounted) return;
     final error = await ref.read(myReservationsProvider.notifier).cancel(r.id);
     if (!mounted) return;
     if (error == null) {

@@ -23,6 +23,7 @@ import 'package:base_sdk/src/presentation/components/custom_network_image.dart';
 import 'package:base_sdk/src/presentation/theme/theme.dart';
 // [refork] embed via EmbeddedWidgets
 import 'package:base_sdk/src/application/shopname/shop_name_provider.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
 class ProductItem extends ConsumerWidget {
   final ProductData product;
@@ -50,13 +51,7 @@ class ProductItem extends ConsumerWidget {
       padding: EdgeInsets.only(bottom: 8.h),
       child: InkWell(
         onTap: () {
-          AppHelpers.showCustomModalBottomDragSheet(
-            context: context,
-            modal: (c) => EmbeddedWidgets.I.productScreen(controller: c, data: product),
-            isDarkMode: Theme.of(context).brightness == Brightness.dark,
-            isDrag: true,
-            radius: 16,
-          );
+          showAppSheet(context, (_) => DraggableScrollableSheet(expand: false, initialChildSize: 0.9, maxChildSize: 0.9, builder: (_, sheetScroll) => ((c) => EmbeddedWidgets.I.productScreen(controller: c, data: product))(sheetScroll)), scroll: false);
         },
         child: Container(
           decoration: BoxDecoration(

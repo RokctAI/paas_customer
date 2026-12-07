@@ -29,6 +29,7 @@ import 'package:base_sdk/src/presentation/components/buttons/button_item.dart';
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/edit_profile_page.dart';
 // [refork] embed via EmbeddedWidgets
 import 'package:marketplace_sdk/src/common/presentation/pages/profile/currency_page.dart';
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 // [refork] embed via EmbeddedWidgets
 
 class MyAccount extends StatelessWidget {
@@ -67,11 +68,7 @@ class MyAccount extends StatelessWidget {
               title: AppHelpers.getTranslation(TrKeys.editAccount),
               onTap: () {
                 //  ref.refresh(editProfileProvider);
-                AppHelpers.showCustomModalBottomDragSheet(
-                  context: context,
-                  modal: (c) => EditProfileScreen(controller: c),
-                  isDarkMode: isDarkMode,
-                );
+                showAppSheet(context, (_) => DraggableScrollableSheet(expand: false, initialChildSize: 0.9, maxChildSize: 0.9, builder: (_, sheetScroll) => ((c) => EditProfileScreen(controller: c))(sheetScroll)), scroll: false);
               },
             ),
             ButtonItem(
@@ -80,10 +77,7 @@ class MyAccount extends StatelessWidget {
               title: AppHelpers.getTranslation(TrKeys.changePassword),
               onTap: () {
                 Navigator.pop(context);
-                AppHelpers.showCustomModalBottomSheet(
-                  context: context,
-                  modal: EmbeddedWidgets.I.resetPasswordPage(),
-                );
+                showAppSheet(context, (_) => EmbeddedWidgets.I.resetPasswordPage(), scroll: false);
               },
             ),
             ButtonItem(
@@ -107,15 +101,11 @@ class MyAccount extends StatelessWidget {
               title: AppHelpers.getTranslation(TrKeys.language),
               icon: Remix.global_line,
               onTap: () {
-                AppHelpers.showCustomModalBottomSheet(
-                  isDismissible: false,
-                  context: context,
-                  modal: EmbeddedWidgets.I.languageScreen(
+                showAppSheet(context, (_) => EmbeddedWidgets.I.languageScreen(
                     onSave: () {
                       Navigator.pop(context);
                     },
-                  ),
-                );
+                  ), scroll: false, dismissible: false);
               },
             ),
             ButtonItem(
@@ -123,10 +113,7 @@ class MyAccount extends StatelessWidget {
               title: AppHelpers.getTranslation(TrKeys.currencies),
               icon: Remix.bank_card_line,
               onTap: () {
-                AppHelpers.showCustomModalBottomSheet(
-                  context: context,
-                  modal: const CurrencyScreen(),
-                );
+                showAppSheet(context, (_) => const CurrencyScreen(), scroll: false);
               },
             ),
           ],
