@@ -20,6 +20,7 @@ import 'package:base_sdk/src/models/data/address_old_data.dart';
 import 'package:base_sdk/src/models/data/location.dart';
 import 'package:base_sdk/src/models/response/languages_response.dart';
 import 'package:base_sdk/src/presentation/pages/profile/generic_profile_page.dart' as base_profile;
+import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:base_sdk/src/services/app_helpers.dart';
 import 'package:base_sdk/src/services/local_storage.dart';
 import 'package:base_sdk/src/services/tr_keys.dart';
@@ -224,20 +225,19 @@ final List<TourStep> tourSteps = <TourStep>[
     ));
   }),
   TourStep('comms_language', 6000, true, (WidgetTester tester, StackRouter router) async {
-    // Open the language sheet the way the app's own screens do: the same
-    // AppHelpers.showCustomModalBottomSheet call auth's login page and
-    // marketplace's profile use for EmbeddedWidgets.I.languageScreen.
+    // Open the language sheet the way the app's own screens open sheets:
+    // in the shared sheet (showAppSheet).
     // LanguageScreen is comms_sdk's own widget; in demo builds its list
     // comes from MockSettingsRepository.getLanguages().
     final BuildContext sheetContext =
         tester.element(find.byType(Navigator).first);
-    AppHelpers.showCustomModalBottomSheet(
-      context: sheetContext,
-      modal: LanguageScreen(
+    showAppSheet<void>(
+      sheetContext,
+      (_) => LanguageScreen(
         onSave: () =>
             Navigator.of(sheetContext, rootNavigator: true).pop(),
       ),
-      isDarkMode: false,
+      scroll: false,
     );
   }),
   TourStep('comms_language_close', 3000, false, (WidgetTester tester, StackRouter router) async {
