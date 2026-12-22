@@ -94,4 +94,27 @@ void main() {
     expect(find.byType(BaseWalletCard), findsOneWidget);
     expect(find.byType(SecondButton), findsNothing);
   });
+
+  testWidgets('a statement-only card has no Top-up, Send or extra actions',
+      (tester) async {
+    WalletCardSection.statementOnly = true;
+    WalletCardSection.extraActions =
+        (context) => [const SizedBox(key: Key('extra-action'))];
+    addTearDown(() {
+      WalletCardSection.statementOnly = false;
+      WalletCardSection.extraActions = null;
+    });
+
+    await tester.pumpWidget(
+      _host(WalletProfileCard(wallet: Wallet(price: 250))),
+    );
+
+    expect(find.byType(BaseWalletCard), findsOneWidget);
+    expect(find.byType(SecondButton), findsNothing);
+    expect(find.byKey(const Key('extra-action')), findsNothing);
+  });
+
+  test('statementOnly is off unless an app asks for it', () {
+    expect(WalletCardSection.statementOnly, isFalse);
+  });
 }

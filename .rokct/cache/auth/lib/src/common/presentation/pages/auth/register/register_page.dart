@@ -12,6 +12,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import '../phone_check.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +35,7 @@ import 'package:base_sdk/src/navigation/embedded_widgets.dart';
 import 'package:base_sdk/src/presentation/theme/theme.dart';
 import 'package:auth_sdk/src/common/application/auth/auth.dart';
 import 'package:auth_sdk/src/common/presentation/pages/auth/confirmation/register_confirmation_page.dart';
+import 'package:auth_sdk/src/common/services/entry_config.dart';
 import 'package:auth_sdk/src/common/services/platform_support.dart';
 import 'package:auth_sdk/src/common/services/registration_config.dart';
 import 'package:base_sdk/src/presentation/components/app_sheet.dart';
@@ -76,7 +78,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   void initState() {
     super.initState();
     // Initialize with the global value
-    currentSignUpType = AppConstants.signUpType;
+    currentSignUpType = AuthEntryConfig.startSignUpType;  // the app's choice, else the build's
   }
 
   // Method to toggle between phone and email sign up types
@@ -244,7 +246,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                                   !AppConstants.isNumberLengthAlwaysSame,
                               validator: (s) {
                                 if (AppConstants.isNumberLengthAlwaysSame &&
-                                    (s?.isValidNumber() ?? true)) {
+                                    !phoneIsValid(s)) {
                                   return AppHelpers.getTranslation(
                                     TrKeys.phoneNumberIsNotValid,
                                   );

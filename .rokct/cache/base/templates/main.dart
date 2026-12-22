@@ -31,6 +31,7 @@ import 'package:base_sdk/src/presentation/theme/app_style.dart';
 // Links that open the app (App Links, custom schemes): listening starts first
 // so the link that cold-started the app is held for the SDK that owns it.
 import 'package:base_sdk/src/services/incoming_links.dart';
+import 'package:base_sdk/src/services/app_error_reporter.dart';
 import 'package:${package}/presentation/app_widget.dart';
 // auto_route and the host app_router are NOT imported statically: the only
 // code that references them is injected (app_routes bodies use
@@ -66,6 +67,8 @@ void main() async {
 
   // Uncaught-error capture, installed before anything else in main() can
   // throw, so a crash leaves a record instead of just disappearing.
+  // Each one is also sent to the hub's Error Log (AppErrorReporter: where it
+  // failed, never what the person was doing), so the hub sees what fails.
   //
   // FlutterError.onError receives what the framework itself catches: errors
   // thrown in build, layout, paint, and in the callbacks it invokes.
@@ -77,6 +80,7 @@ void main() async {
   FlutterError.onError = (FlutterErrorDetails details) {
     crashLog('Uncaught Flutter error: ${details.exceptionAsString()}');
     crashLog('${details.stack}');
+    AppErrorReporter.reportCrash(details.exception, details.stack, widget: AppErrorReporter.widgetOf(details));
     FlutterError.presentError(details);
   };
 
@@ -93,6 +97,7 @@ void main() async {
   binding.platformDispatcher.onError = (Object error, StackTrace stack) {
     crashLog('Uncaught platform error: $error');
     crashLog('$stack');
+    AppErrorReporter.reportCrash(error, stack, kind: 'platform');
     return true;
   };
 

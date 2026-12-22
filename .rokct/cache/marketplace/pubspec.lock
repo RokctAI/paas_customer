@@ -159,7 +159,7 @@ packages:
       path: "../base"
       relative: true
     source: path
-    version: "1.125.0"
+    version: "1.131.4"
   battery_plus:
     dependency: transitive
     description:

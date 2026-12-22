@@ -1,3 +1,15 @@
+## 1.29.0
+
+- feat(auth): the two-factor code at sign-in, for every app (queue item 155). For a user whose role needs a code, the password step answers with a challenge; the login now opens `TwoFactorCodeSheet` (also exported as `askTwoFactorCode`, for an app with its own sign-in client), and the code from the authenticator app finishes the sign-in through `api.user.verify_login_otp`. A wrong code asks again; an expired challenge ends the sign-in. On the first sign-in the sheet offers the authenticator set-up link (opened, or copied where no app takes it). Before this only the Sticks app could answer the challenge. New tr_keys `auth_two_factor_*` (English, Afrikaans).
+
+## 1.28.1
+
+- fix(auth): the phone verify, reset password and confirmation sheets read the theme's brightness once in build and pass that one value to their buttons, as `auth_sheet_theme_mode_guard_test` asks; #184 had added second and third reads inline. Same colours in both modes. (queue item 173)
+
+## 1.28.0
+
+- feat(auth): each app chooses which way its sign-in starts, phone or email: `AuthEntryConfig.signUpType`, set by the home SDK through `// @auth-entry-config` (Ray 2026-12-19: "let apps decide which login is default. For sticks let email login the default"). The login, register and reset password sheets start on it. An app that sets nothing keeps the build's `SIGN_UP_TYPE` (phone when unset), as today. The sheet's own phone/email switch is unchanged.
+
 ## 1.27.0
 
 - feat: every auth sheet (login, register, phone verify, confirmation, reset password, pending OTP) opens through base_sdk's shared app sheet (showAppSheet) instead of showCustomModalBottomSheet / showModalBottomSheet (Ray, 29 Nov: no old-style modals). Needs base_sdk 1.118.2.

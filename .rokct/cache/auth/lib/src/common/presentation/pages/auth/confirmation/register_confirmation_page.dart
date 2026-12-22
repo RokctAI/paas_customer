@@ -227,8 +227,8 @@ class _RegisterConfirmationPageState
                               isLoading: state.isResending,
                               // Outlined beside the filled Confirm, as on the shared sheet.
                               background: AppStyle.transparent,
-                              borderColor: AppStyle.inkFor(Theme.of(context).brightness),
-                              textColor: AppStyle.inkFor(Theme.of(context).brightness),
+                              borderColor: AppStyle.inkFor(brightness),
+                              textColor: AppStyle.inkFor(brightness),
                               title: state.isTimeExpired
                                   ? AppHelpers.getTranslation(TrKeys.resendOtp)
                                   : state.timerText,
@@ -361,10 +361,10 @@ class _RegisterConfirmationPageState
                               // element depends on the inherited theme — the
                               // flip rebuilds the build that reads it.
                               background: state.isConfirm
-                                  ? AppStyle.inkFor(Theme.of(context).brightness)
-                                  : AppStyle.cardFor(Theme.of(context).brightness),
+                                  ? AppStyle.inkFor(brightness)
+                                  : AppStyle.cardFor(brightness),
                               textColor: state.isConfirm
-                                  ? (Theme.of(context).brightness == Brightness.dark ? AppStyle.black : AppStyle.white)
+                                  ? (brightness == Brightness.dark ? AppStyle.black : AppStyle.white)
                                   : AppStyle.textGrey,
                               ),
                             ),

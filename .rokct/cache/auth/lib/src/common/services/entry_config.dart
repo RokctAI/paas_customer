@@ -16,6 +16,8 @@
 // no network calls at all — it is pure composition config;
 // the check fires solely because the file's path contains "services")
 
+import 'package:base_sdk/src/constants/app_constants.dart';
+import 'package:base_sdk/src/services/enums.dart';
 import 'package:flutter/widgets.dart';
 
 /// Composition-declared entry-surface capabilities — the login twin of
@@ -95,6 +97,19 @@ class AuthEntryConfig {
   /// like [heroBuilder].
   static AuthEntryPageBuilder? pageBuilder;
 
+  /// Which way the login and register sheets start: phone or email (Ray,
+  /// 2026-12-19: "Since app decide what it wants in auth, let apps decide
+  /// which login is default. For sticks let email login the default").
+  /// The person can still switch with the sheet's own phone/email button.
+  /// Null keeps the build's SIGN_UP_TYPE ([AppConstants.signUpType], phone
+  /// when unset), so an app whose home SDK declares nothing is unchanged.
+  /// Set through the same `// @auth-entry-config` integration as [layout].
+  static SignUpType? signUpType;
+
+  /// The way the login and register sheets start: the app's [signUpType],
+  /// else the build's.
+  static SignUpType get startSignUpType => signUpType ?? AppConstants.signUpType;
+
   /// Puts every field back to its default. Tests only.
   @visibleForTesting
   static void reset() {
@@ -110,6 +125,7 @@ class AuthEntryConfig {
     loginLabelTrKey = null;
     socialSignIns = const [];
     pageBuilder = null;
+    signUpType = null;
   }
 }
 

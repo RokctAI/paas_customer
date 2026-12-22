@@ -12,6 +12,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import '../phone_check.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/cupertino.dart';
@@ -32,6 +33,7 @@ import 'package:auth_sdk/src/common/presentation/pages/auth/reset/reset_password
 import 'package:base_sdk/src/constants/app_constants.dart';
 import 'package:base_sdk/src/presentation/theme/app_style.dart';
 import 'package:auth_sdk/src/common/application/auth/auth.dart';
+import 'package:auth_sdk/src/common/services/entry_config.dart';
 import 'package:auth_sdk/src/common/services/platform_support.dart';
 import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 
@@ -53,7 +55,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final GlobalKey<FormState> key = GlobalKey<FormState>();
 
   // Add local SignUpType variable to track the current state
-  SignUpType currentSignUpType = AppConstants.signUpType;
+  SignUpType currentSignUpType = AuthEntryConfig.startSignUpType;  // the app's choice, else the build's
 
   /// The kept login, unless it is a phone number and this form's field takes
   /// only an email (it would only show "not a valid email").
@@ -172,7 +174,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   !AppConstants.isNumberLengthAlwaysSame,
                               validator: (s) {
                                 if (AppConstants.isNumberLengthAlwaysSame &&
-                                    (s?.isValidNumber() ?? true)) {
+                                    !phoneIsValid(s)) {
                                   return AppHelpers.getTranslation(
                                     TrKeys.phoneNumberIsNotValid,
                                   );
