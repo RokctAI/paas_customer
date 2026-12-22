@@ -19,6 +19,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'notify_look.dart';
+
 class LocalNotifications {
   /// Windows toast attribution. The SDK is app-agnostic, so the display
   /// name and AppUserModelID come from compile-time defines with neutral
@@ -130,6 +132,11 @@ class LocalNotifications {
   /// (Android/iOS/Windows). Callers are expected to wrap this fail-open —
   /// it throws if [initialize] has not run on this platform.
   ///
+  /// On Android 11 and newer it is drawn in the look every app shares
+  /// ([NotifyLook]): the app's own logo large with its small icon
+  /// at the corner, headed "[title] · <app> · now". Older phones, and a
+  /// shell without the bridge, get the plain notice with the same words.
+  ///
   /// With [group] (any stable string, e.g. one per sender) Android stacks
   /// every notification with the same group under one heading, [groupTitle]
   /// (default: the group's first title), and a new alert does not replace
@@ -142,13 +149,16 @@ class LocalNotifications {
     String? group,
     String? groupTitle,
   }) async {
+    final look = await NotifyLook.conversation(name: title);
     if (group == null) {
       await _notificationsPlugin.show(
         id,
         title,
         body,
         NotificationDetails(
-          android: alertDetails,
+          android: look == null
+              ? alertDetails
+              : groupedDetails(null, look: look, title: title, body: body),
           iOS: const DarwinNotificationDetails(),
           windows: const WindowsNotificationDetails(),
         ),
@@ -160,7 +170,7 @@ class LocalNotifications {
       title,
       body,
       NotificationDetails(
-        android: groupedDetails(group),
+        android: groupedDetails(group, look: look, title: title, body: body),
         iOS: DarwinNotificationDetails(threadIdentifier: group),
         windows: const WindowsNotificationDetails(),
       ),
@@ -177,6 +187,27 @@ class LocalNotifications {
     );
   }
 
+  /// The shared look's style ([NotifyLook]): one message, [body]
+  /// (or [title] when there is no body), from [title], in the conversation
+  /// [look]. Public for tests.
+  static MessagingStyleInformation lookStyle(
+    NotifyConversation look, {
+    required String title,
+    required String body,
+    DateTime? at,
+  }) =>
+      MessagingStyleInformation(
+        Person(name: look.app, key: 'me'),
+        groupConversation: false,
+        messages: [
+          Message(
+            body.trim().isEmpty ? title : body,
+            at ?? DateTime.now(),
+            Person(name: title, key: look.id),
+          ),
+        ],
+      );
+
   /// Fixed id of a group's summary notification. Public for tests.
   /// A fixed fold of the code units: String.hashCode may change between
   /// runs or Dart versions, which would orphan an old summary.
@@ -188,8 +219,14 @@ class LocalNotifications {
     return h;
   }
 
-  /// [alertDetails] plus the group key. Public for tests.
-  static AndroidNotificationDetails groupedDetails(String group) =>
+  /// [alertDetails] plus the group key ([group] may be null), drawn in the
+  /// shared look when [look] is given. Public for tests.
+  static AndroidNotificationDetails groupedDetails(
+    String? group, {
+    NotifyConversation? look,
+    String title = '',
+    String body = '',
+  }) =>
       AndroidNotificationDetails(
         alertsChannelId,
         'Alerts',
@@ -200,6 +237,9 @@ class LocalNotifications {
         playSound: true,
         enableVibration: true,
         groupKey: group,
+        styleInformation:
+            look == null ? null : lookStyle(look, title: title, body: body),
+        shortcutId: look?.id,
       );
 
   /// The group heading: silent, so only the member alert makes a sound.
@@ -225,24 +265,46 @@ class LocalNotifications {
     // Only schedule if the date is in the future
     if (scheduledDate.isBefore(DateTime.now())) return;
 
+    // The shortcut is made now and stays (long-lived), so the reminder
+    // shows in the shared look when it fires.
+    final look = await NotifyLook.conversation(name: title);
     await _notificationsPlugin.zonedSchedule(
       id,
       title,
       body,
       tz.TZDateTime.from(scheduledDate, tz.local),
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'todo_reminders',
-          'Todo Reminders',
-          channelDescription: 'Reminders for your tasks',
-          importance: Importance.max,
-          priority: Priority.high,
+      NotificationDetails(
+        android: reminderDetails(
+          look: look,
+          title: title,
+          body: body,
+          at: scheduledDate,
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
   }
+
+  /// What [scheduleNotification] posts with on Android, in the shared look
+  /// when [look] is given. Public for tests.
+  static AndroidNotificationDetails reminderDetails({
+    NotifyConversation? look,
+    String title = '',
+    String body = '',
+    DateTime? at,
+  }) =>
+      AndroidNotificationDetails(
+        'todo_reminders',
+        'Todo Reminders',
+        channelDescription: 'Reminders for your tasks',
+        importance: Importance.max,
+        priority: Priority.high,
+        styleInformation: look == null
+            ? null
+            : lookStyle(look, title: title, body: body, at: at),
+        shortcutId: look?.id,
+      );
 
   static Future<void> cancelNotification(int id) async {
     await _notificationsPlugin.cancel(id);

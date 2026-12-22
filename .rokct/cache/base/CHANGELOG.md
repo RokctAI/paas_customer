@@ -1,3 +1,78 @@
+## 1.134.2
+
+* chore(one press): MainActivity registers comms_sdk's OnePressBridge (OPTIONAL_BRIDGES, kept in proguard-rules.pro), so an app that switches one press on can be the phone's assistant app (comms_sdk 1.26.0). Every other app is unchanged. Built by Claude Duet.
+
+## 1.134.1
+
+* chore(notifications): MainActivity registers comms_sdk's NotifyLook bridge (OPTIONAL_BRIDGES, kept in proguard-rules.pro), so every app's notifications can share the large-logo look (comms_sdk 1.25.0, Ray 2026-12-20). An app composed without comms_sdk is unchanged. Fixed by Claude Duet.
+
+## 1.134.0
+
+* feat(delete account): the shared Delete account sheet can ask for the account's password (the hold button waits for it, a refused delete says so under the box, and the sheet closes once the account is gone), draw in an app's own sheet look, read the app's own words and use the app's own haptic. Sticks now uses this sheet instead of its own copy (queue item 151). Apps that pass none of the new options look and work as before. New words for the password box and the refused delete, in English and Afrikaans.
+
+## 1.133.1
+
+* fix(update): the new-version notification looks like the Sticks' own notifications (Ray 2026-12-20: "The icons"). The app's logo shows large with the small icon at its corner, and the header reads "Sticks 1.2.46 is ready · Sticks · now" (Android 11 and later). Older phones keep the plain notice.
+
+## 1.133.0
+
+* feat(update): a phone notification when a new version is out, like Metrolist's (Ray 2026-12-20). On Android copies installed from GitHub, the phone asks GitHub about twice a day by itself, with the app closed, and posts "Sticks 1.2.46 is ready. Tap to download and install the update" once per version. A tap opens the app and starts the download straight away. Store installs (Play and the rest) are left to the store. Runs in Android's own job scheduler (WorkManager, new template dependency androidx.work:work-runtime 2.10.1) through the template's new UpdateWatchBridge. Words in English and Afrikaans.
+
+## 1.132.0
+
+* fix(update): the update download line stays readable at every percentage. Text over the fill is drawn white right up to the fill's edge, so a word half over it is split cleanly; on a dark page the fill is a mid grey so it no longer melts into the nav (Ray 2026-12-18: in dark mode "Downloading" vanished until 55%).
+* feat(update): on Android the update downloads through Android's own download service (DownloadManager, via the template's ApkInstallBridge). It keeps going when the app is left or closed, waits for the network and carries on, and shows its progress in Android's download notification. No new permission. The app shows the download again after a restart, and opens the installer when you come back if it finished in the background (Ray 2026-12-18).
+* feat(update): a download that stops says so in the nav ("Download stopped 1.2.x · Try again"), instead of the line vanishing.
+* fix(update): old update APKs and half-finished downloads in the app's Download folder are cleared on the next cold start too, like the cache folder.
+
+## 1.131.4
+
+* fix(android): glance-appwidget is held at 1.1.1. home_widget asks for 1.+, which now resolves to an alpha that needs compileSdk 37 and broke the Radio release build.
+
+## 1.131.3
+
+* fix(update): the update download's one-line notice fills like the limit chips as the file arrives, and shows in the chat box too, not only in the tab pill (Ray 2026-12-12).
+* fix(update): the finished APK is kept. Coming back from Android's "allow installs" page opens the installer by itself (once), and the nav shows "Update ready 1.2.x · Install" to retry without downloading again (Ray 2026-12-12: "when I went back nothing happened").
+* fix(update): old update files (app-vX.apk in the app's cache) are deleted on the next cold start, so installed versions don't pile up.
+* test(update): the new-version check is covered for cold start, resume, the 30-minute throttle and never opening two sheets.
+
+## 1.131.2
+
+* fix(update): the new-version check also runs when the app comes back to the foreground (at most every 30 minutes), not only on a cold start, so an app kept in the background still gets offered the next release (Ray 2026-12-12: v1.2.27 never showed on v1.2.26).
+
+## 1.131.1
+
+* fix(profile): the photo is picked at most 1080px and cropped to 720px, so the crop tick confirms quickly; the phone number is typed and saved (unverified) instead of opening an OTP sheet that could not finish (Ray 2026-12-12).
+
+## 1.130.2
+
+* fix(update): the update sheet drops the "([abc1234](url))" commit links the release generator writes after each note, and shows other markdown links as plain text (Ray 2026-12-11).
+
+## 1.130.1
+
+* fix(nav): the profile entry leaves a 2px gap between its ring and the picture, so the active ring shows even on a brand-coloured avatar (Ray 2026-12-09).
+
+## 1.130.0
+
+* fix(update): closing the "New version" sheet no longer stops or loses the download. `NewVersionDownload` keeps it running, and the floating nav shows it on one line ("Downloading 1.2.20 · 42%" with Cancel) until it ends (Ray 2026-12-09, no render needed per Ray).
+* fix(update): release notes drop the generator boilerplate (the Release heading, Authors line, `---` rules, the <details> block and HTML) and unwrap *italics*.
+
+## 1.129.0
+
+* fix(profile): `ProfileMetaRow.onlineCheck` lets an app make the profile Online dot ask its own server. Sticks sets it to the engine, so the profile dot and the floating-nav connection dot agree (Ray 2026-12-09: one was green, one red).
+
+## 1.128.0
+
+* feat(gateway): `PlatformGateway.call` takes an optional `baseUrl` to reach another server than `AppConstants.baseUrl`. The Sticks app's baseUrl is the engine (`/sticks-engine`), which has no gateway, so its hub calls (Link your workspace) answered 404 and showed "can't reach server".
+
+## 1.127.0
+
+* fix(connectors): the Connectors card is opt-in (Ray 2026-12-08: "any app? even customer app?"). Base no longer adds it by default, so customer and driver apps never show it. A business SDK calls `ConnectorsSection.register()` at bootstrap. Exported: `ConnectorsSection`, `ConnectorsPage`, `EmailConnector`.
+
+## 1.126.0
+
+* feat(connectors): the shared Connectors screen (Ray approved the render 2026-12-08). One curated list that every module and Sticks share; today it holds Email (`api.connectors.email.*` in core Pulsar: status, connect with email + password and servers only when not found, disconnect). A base default profile section `base.connectors` (order 990, needs the account facade) opens `ConnectorsPage`; an SDK can register its own `base.connectors` section first to show its own page. New TrKeys `connectors*`, `connector*` (EN, AF).
+
 ## 1.125.0
 
 * refactor(sheets): `AppHelpers.showAlertDialog` is deleted too; its callers (no-connection page and dialog, view map, profile page) call `showAppSheet`.

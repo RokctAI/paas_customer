@@ -1,9 +1,9 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.125.0",
+      "version": "1.134.2",
       "files": {
-        "lib/main.dart": "0fa31440977f693d89eb723c2a95dc46bbe92e5c2aa51fa6f330211c976df6b5",
+        "lib/main.dart": "4d37f7c717d24c7a6e4c23835c8c5c841505ba00f184f2e088d3d774e6e28d2c",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
         "lib/core/presentation/routes/app_router.dart": "7e7c72675c4a414818d0bed611623aa3248fc2ae3d264fe8fbed6f64bfd7c82c",
         "lib/core/presentation/routes/route_pages.dart": "fa862244b5c0344a8e25a061d4957e5af4792cdd9483b4bf63d041fa4fda105e",
@@ -211,7 +211,7 @@
         "assets/temp/discount6.png": "784e1ff8e0b7ec4b57bd72daf84960837251f7c011029a7332c85a0bc38642c1",
         "lib/core/presentation/theme/app_style.dart": "a41cdea4c78180c66b26633ed79139d9e44555146b9a446184c36ac6b36a55ef",
         "lib/core/presentation/theme/theme.dart": "0d3a0e59c133fccfd32dd80bf649e99d580d56605936fd8bd63e5d6301c7091e",
-        "lib/presentation/app_widget.dart": "f86cd436227650b26495e7de75ae3983a4d000529471430ec18eb6a7fadb17bd",
+        "lib/presentation/app_widget.dart": "6e0eccb487f27bed25236a0df386002a04a9f2137f9abde9e30ad68eb0aa1753",
         "lib/presentation/routes/app_router.dart": "3b99e50c60dab1161ccf14aa381f7481ab1baad0223575df04e4bda89a20464b",
         "lib/presentation/routes/route_pages.dart": "32ab7543d1b94e5b5aedd5a59604a390c373d6e881801c875e37f2ddd001d8c8",
         "lib/presentation/theme/theme.dart": "dccd0527934c068d0b8ef48d7d0677d068d1054e7fcc1e1eea1f6682912bfcd5",
@@ -638,7 +638,7 @@
       }
     },
     "auth_sdk": {
-      "version": "1.27.0",
+      "version": "1.29.0",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "87b5d1dbc3f0f9417db5289be2c1ebbcb7dfecf1638f348b6f5ee1581f7ce4d2",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -1235,9 +1235,9 @@
       "boot_hooks": []
     },
     "wallet_sdk": {
-      "version": "1.12.0",
+      "version": "1.14.0",
       "files": {
-        "lib/presentation/routes/wallet_route_pages.dart": "86d07bc5c2e239b713c49a9caa4f2dc6007ec1e20aa9519aeb960f3fcc8ee5a7",
+        "lib/presentation/routes/wallet_route_pages.dart": "9086cb1ba11a2084531f814345e6c0e5246285e4fabaffd95f4bd15bc58b017f",
         "assets/demo/wallet/api.user.get_wallet_history.json": "0041f5565b4da148f0eef8d8dbc96946fc8c71c4b1ddf4e1ddce4e9912d44e26"
       },
       "routes": [
@@ -1510,7 +1510,7 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.24.1",
+      "version": "1.26.0",
       "files": {
         "assets/demo/comms/api.notification.read_all_notifications.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
         "assets/demo/comms/api.notification.get_notification_count.json": "7f5fe0c8c47d512222153d9e5f72618d2952b88439c3b121ff492a8f02469314",
@@ -1848,7 +1848,7 @@
       }
     },
     "desktop_sdk": {
-      "version": "1.2.3",
+      "version": "1.3.0",
       "files": {
         "windows/CMakeLists.txt": "4c0551abc092fec92e0688d6df3c48878ca581e0d63cc8734beaca4945de20be",
         "windows/.gitignore": "96345475f1a3c66bd32d28178fba151ab1506b35b1f7857b8f7651863093ea11",
@@ -2010,12 +2010,12 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.125.0",
-      "hash": "59f8f28541040c1b"
+      "version": "1.134.2",
+      "hash": "c8b3366fa93227d9"
     },
     "comms": {
-      "version": "1.24.1",
-      "hash": "7cbceab3833979f7"
+      "version": "1.26.0",
+      "hash": "695440a77fa49bb6"
     },
     "marketplace": {
       "version": "1.19.0",
@@ -2042,8 +2042,8 @@
       "hash": "4db3cd5cdf5b15b1"
     },
     "auth": {
-      "version": "1.27.0",
-      "hash": "aaeb33e380977e78"
+      "version": "1.29.0",
+      "hash": "efad56879135e9de"
     },
     "users": {
       "version": "1.5.4",
@@ -2054,8 +2054,8 @@
       "hash": "e8d5d2bacd7ec2dd"
     },
     "wallet": {
-      "version": "1.12.0",
-      "hash": "6e41c7d28959edb0"
+      "version": "1.14.0",
+      "hash": "00efe96f95ae70be"
     },
     "payments": {
       "version": "1.5.0",
@@ -2078,8 +2078,8 @@
       "hash": "83864d75f80cd5e1"
     },
     "desktop": {
-      "version": "1.2.3",
-      "hash": "db828c939a0806a6"
+      "version": "1.3.0",
+      "hash": "729fb26aa0ec8de1"
     },
     "hms": {
       "version": "1.1.1",

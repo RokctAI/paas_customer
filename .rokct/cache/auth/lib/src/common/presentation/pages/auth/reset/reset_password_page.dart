@@ -12,6 +12,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import '../phone_check.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +33,7 @@ import 'package:auth_sdk/src/common/presentation/pages/auth/confirmation/registe
 import 'package:base_sdk/src/presentation/theme/theme.dart';
 import 'package:auth_sdk/src/common/application/auth/auth.dart';
 import 'package:auth_sdk/src/common/presentation/pages/auth/reset/reset_password_copy.dart';
+import 'package:auth_sdk/src/common/services/entry_config.dart';
 import 'package:base_sdk/src/presentation/components/app_sheet.dart';
 import 'package:remixicon/remixicon.dart';
 
@@ -103,7 +105,7 @@ class ResetPasswordPage extends ConsumerWidget {
                         // / either) and what the backend sends for it.
                         Text(
                           AppHelpers.getTranslation(
-                            resetPasswordCopyKey(AppConstants.signUpType),
+                            resetPasswordCopyKey(AuthEntryConfig.startSignUpType),
                           ),
                           style: AppStyle.interRegular(
                             size: 14.sp,
@@ -111,7 +113,7 @@ class ResetPasswordPage extends ConsumerWidget {
                           ),
                         ),
                         40.verticalSpace,
-                        if (AppConstants.signUpType == SignUpType.phone)
+                        if (AuthEntryConfig.startSignUpType == SignUpType.phone)
                           Directionality(
                             textDirection:
                                 isLtr ? TextDirection.ltr : TextDirection.rtl,
@@ -129,7 +131,7 @@ class ResetPasswordPage extends ConsumerWidget {
                               },
                               validator: (s) {
                                 if (AppConstants.isNumberLengthAlwaysSame &&
-                                    (s?.isValidNumber() ?? true)) {
+                                    !phoneIsValid(s)) {
                                   return AppHelpers.getTranslation(
                                     TrKeys.phoneNumberIsNotValid,
                                   );
@@ -190,7 +192,7 @@ class ResetPasswordPage extends ConsumerWidget {
                               ),
                             ),
                           ),
-                        if (AppConstants.signUpType == SignUpType.both)
+                        if (AuthEntryConfig.startSignUpType == SignUpType.both)
                           OutlinedBorderTextField(
                             label: AppHelpers.getTranslation(
                               TrKeys.emailOrPhoneNumber,
@@ -220,8 +222,8 @@ class ResetPasswordPage extends ConsumerWidget {
                             notifier.sendCode(context);
                           }
                         },
-                        background: AppStyle.inkFor(Theme.of(context).brightness),
-                        textColor: (Theme.of(context).brightness == Brightness.dark ? AppStyle.black : AppStyle.white),
+                        background: AppStyle.inkFor(brightness),
+                        textColor: (brightness == Brightness.dark ? AppStyle.black : AppStyle.white),
                       ),
                     ),
                   ],

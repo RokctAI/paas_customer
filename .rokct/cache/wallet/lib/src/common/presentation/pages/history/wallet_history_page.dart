@@ -32,6 +32,12 @@
 //     [WalletHistoryPage.rowDetailBuilder] seam, set from its di_hook.
 //   * Saved cards show above the list, each with a remove button
 //     (SavedCardsSection).
+//   * statementOnly hides Top-up, Send and the saved cards, for an app
+//     whose wallet holds no money and only shows lines like a statement
+//     (Polaris, Ray 2026-12-20: "The wallet was just for clients to see
+//     like a statement"; saved cards, Ray 2026-12-21: "Clients in Polaris
+//     don't but those in delivery platform do"; queue items 222, 289).
+//     Default off, so other apps keep all three.
 //   * No @RoutePage annotation here — the host-side shell in the installed
 //     wallet_route_pages.dart carries it (this SDK's convention, same as
 //     WalletTopUpPage).
@@ -72,7 +78,18 @@ extension StringExtension on String {
 
 class WalletHistoryPage extends ConsumerStatefulWidget {
   final bool isBackButton;
-  const WalletHistoryPage({super.key, this.isBackButton = true});
+
+  /// A statement-only wallet: no Top-up or Send buttons and no saved cards,
+  /// because the wallet holds no money of its own and only lists lines
+  /// (Polaris: loans are paid out and repaid through the lender's bank, never
+  /// by saved card). Off by default.
+  final bool statementOnly;
+
+  const WalletHistoryPage({
+    super.key,
+    this.isBackButton = true,
+    this.statementOnly = false,
+  });
 
   /// Extra detail for a tapped wallet row, shown in its detail sheet under
   /// the row's own facts. Set by a home SDK's di_hook (lms_sdk shows the
@@ -190,22 +207,24 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                               color: AppStyle.textPrimary,
                             ),
                           ),
-                          5.horizontalSpace,
-                          SecondButton(
-                            title: AppHelpers.getTranslation(TrKeys.topup),
-                            bgColor: AppStyle.primary,
-                            titleColor: AppStyle.white,
-                            titleSize: 12.sp,
-                            onTap: _openTopUp,
-                          ),
-                          5.horizontalSpace,
-                          SecondButton(
-                            title: AppHelpers.getTranslation(TrKeys.send),
-                            bgColor: AppStyle.primary,
-                            titleColor: AppStyle.white,
-                            titleSize: 12.sp,
-                            onTap: _openSendSheet,
-                          ),
+                          if (!widget.statementOnly) ...[
+                            5.horizontalSpace,
+                            SecondButton(
+                              title: AppHelpers.getTranslation(TrKeys.topup),
+                              bgColor: AppStyle.primary,
+                              titleColor: AppStyle.white,
+                              titleSize: 12.sp,
+                              onTap: _openTopUp,
+                            ),
+                            5.horizontalSpace,
+                            SecondButton(
+                              title: AppHelpers.getTranslation(TrKeys.send),
+                              bgColor: AppStyle.primary,
+                              titleColor: AppStyle.white,
+                              titleSize: 12.sp,
+                              onTap: _openSendSheet,
+                            ),
+                          ],
                           if (_hasLoanScreen &&
                               AppHelpers.getLendingEnabled()) ...[
                             5.horizontalSpace,
@@ -223,7 +242,7 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                     ],
                   ),
                 ),
-                const SavedCardsSection(),
+                if (!widget.statementOnly) const SavedCardsSection(),
                 Expanded(
                   child: showLoading
                       ? const Center(child: Loading())

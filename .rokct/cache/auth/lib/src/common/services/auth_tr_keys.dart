@@ -12,7 +12,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-/// Translation keys owned by auth_sdk's card login (LoginCardEntry). Their
+/// Translation keys owned by auth_sdk's card login (LoginCardEntry) and its
+/// two-factor code sheet (TwoFactorCodeSheet). Their
 /// English and Afrikaans copy is bundled in lib/src/translations/.
 class AuthTrKeys {
   AuthTrKeys._();
@@ -25,4 +26,14 @@ class AuthTrKeys {
   static const String or = 'auth_or';
   static const String createAnAccount = 'auth_create_an_account';
   static const String statementTerms = 'auth_continue_accepts_terms';
+
+  // The two-factor code sheet at sign-in (TwoFactorCodeSheet).
+  static const String twoFactorTag = 'auth_two_factor_tag';
+  static const String twoFactorTitle = 'auth_two_factor_title';
+  static const String twoFactorSub = 'auth_two_factor_sub';
+  static const String twoFactorFirstSub = 'auth_two_factor_first_sub';
+  static const String twoFactorAddApp = 'auth_two_factor_add_app';
+  static const String twoFactorCopied = 'auth_two_factor_copied';
+  static const String twoFactorSignIn = 'auth_two_factor_sign_in';
+  static const String twoFactorWrongCode = 'auth_two_factor_wrong_code';
 }

@@ -35,6 +35,8 @@ import 'package:auth_sdk/src/common/domain/interface/google_id_token_sign_in.dar
 import 'package:auth_sdk/src/common/domain/interface/session_handoff_exchange.dart';
 import 'package:auth_sdk/src/common/domain/interface/session_password_rotation.dart';
 import 'package:auth_sdk/src/common/domain/interface/session_token_refresh.dart';
+import 'package:auth_sdk/src/common/domain/interface/two_factor_login.dart';
+import 'package:auth_sdk/src/common/application/auth/login/two_factor_challenge.dart';
 import 'package:auth_sdk/src/common/services/registration_config.dart';
 
 class AuthRepository
@@ -45,7 +47,8 @@ class AuthRepository
         GoogleIdTokenSignIn,
         SessionHandoffExchange,
         SessionPasswordRotation,
-        SessionTokenRefresh {
+        SessionTokenRefresh,
+        TwoFactorLogin {
   /// Universal platform gateway: every backend call is a POST to the single
   /// gateway endpoint with a prefix-free `cmd`. Cmds are the users/auth
   /// modules' `manifest.json` whitelisted-method keys with the app segment
@@ -124,9 +127,48 @@ class AuthRepository
       // empty session.
       final rejected = _bodyRejection<LoginResponse>(response);
       if (rejected != null) return rejected;
+      // A user whose role needs a two-factor code gets a challenge here, not
+      // a token (core pulsar/two_factor_login.py); the login asks for the
+      // code and finishes it through verifyLoginOtp.
+      final challenge = TwoFactorChallenge.fromLoginReply(response);
+      if (challenge != null) {
+        return ApiResult.success(
+          data: TwoFactorLoginResponse(
+            challenge,
+            message: response is Map ? response['message']?.toString() : null,
+          ),
+        );
+      }
       return ApiResult.success(data: LoginResponse.fromJson(response));
     } catch (e) {
       debugPrint('==> login failure: $e');
+      return ApiResult.failure(
+        error: AppHelpers.errorHandler(e),
+        statusCode: NetworkExceptions.getDioStatus(e),
+      );
+    }
+  }
+
+  // TwoFactorLogin: the code from the authenticator app finishes the
+  // challenge, and the backend answers like a normal login (token pair and
+  // account). A wrong code arrives as a 200 body with status_code 401.
+  // Never logs the code.
+  @override
+  Future<ApiResult<LoginResponse>> verifyLoginOtp({
+    required String tmpId,
+    required String otp,
+  }) async {
+    try {
+      final response = await _gateway.call(
+        'api.user.verify_login_otp',
+        payload: {'tmp_id': tmpId, 'otp': otp},
+        requireAuth: false,
+      );
+      final rejected = _bodyRejection<LoginResponse>(response);
+      if (rejected != null) return rejected;
+      return ApiResult.success(data: LoginResponse.fromJson(response));
+    } catch (e) {
+      debugPrint('==> two-factor code failure: ${e.runtimeType}');
       return ApiResult.failure(
         error: AppHelpers.errorHandler(e),
         statusCode: NetworkExceptions.getDioStatus(e),

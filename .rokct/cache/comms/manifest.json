@@ -1,6 +1,9 @@
 {
   "name": "comms_sdk",
-  "version": "1.24.1",
+  "version": "1.26.0",
+  "_comment_version_1_26_0": "1.25.1 -> 1.26.0 (queue item 314, Ray 2026-12-22: \"Can only move if you think other apps can use it. Existing or idea\", \"Bible I think will use it\"): one press moves here from the Sticks app, beside blind mode. New OnePress, BlindOnePressScreen and OnePressPage (lib/src/common/presentation/blind/one_press*.dart, exported), BlindModeSetting keeps the setup step (onePressPending), words one_press_* (EN, AF) name no app, and templates/android/.../OnePressBridge.kt (installed; channel rokct.comms_sdk/one_press, registered by base_sdk MainActivity OPTIONAL_BRIDGES, base_sdk >= 1.134.2). Off until an app sets onePressSwitchedOn; no permission, manifest entry or screen for any app from this SDK. The ASSIST entry stays in each app (presentation/blind/AGENTS.md). Built by Claude Duet.",
+  "_comment_version_1_25_1": "1.25.0 -> 1.25.1 (queue item 301): PolicyReader.load returns PolicyText, not PolicyPage. corporate_sdk's screen is also called PolicyPage and an app's main.dart imports both, so the Polaris and Minilauncher builds of 21 Dec stopped with 'PolicyPage' is imported from both. No screen, cmd or install changed. Fixed by Claude Duet.",
+  "_comment_version_1_25_0": "1.24.1 -> 1.25.0 (Ray 2026-12-20: \"Can that look be the standard all app use?\", \"Every SDK has jurisdiction\"): one notification look for every app. New NotifyLook (lib/src/common/notify_look.dart, exported) and its native half templates/android/.../NotifyLook.kt (installed; channel rokct.comms_sdk/notify_look, registered by base_sdk MainActivity OPTIONAL_BRIDGES, base_sdk >= 1.134.1). On Android 11+ LocalNotifications.show and scheduleNotification draw each notice as a conversation (MessagingStyle with a long-lived shortcut carrying the app's own launcher icon), so the app's logo shows large with its small icon at the corner and the header reads '<title> · <app> · now', as the Sticks' own notifications and base_sdk's update notice do. agent_sdk's SticksNotifyBridge uses the same NotifyLook. Older phones, other platforms and shells without the bridge keep the plain notice with the same words. What notices say and when they fire is unchanged. No cmd, payload or route changed.",
   "_comment_version_1_24_1": "1.24.0 -> 1.24.1: the language tour step opens LanguageScreen through showAppSheet (base_sdk 1.125.0 deleted showCustomModalBottomSheet).",
   "_comment_version_1_24_0": "1.23.7 -> 1.24.0: the manager notification's order sheet open through base_sdk's shared app sheet (showAppSheet, app_sheet.dart) instead of showCustomModalBottomSheet / showModalBottomSheet / showDialog (Ray, 29 Nov: no old-style modals).",
   "_comment_version_1_23_4": "1.23.3 -> 1.23.4: LocalNotifications.show takes optional group and groupTitle; with a group Android stacks the alerts under one heading (silent summary notification), iOS sets the thread id. Without them nothing changes.",
@@ -29,6 +32,14 @@
     {
       "from": "templates/assets/demo/comms",
       "to": "assets/demo/comms"
+    },
+    {
+      "from": "templates/android/app/src/main/kotlin/com/app/demo/NotifyLook.kt",
+      "to": "android/app/src/main/kotlin/com/app/demo/NotifyLook.kt"
+    },
+    {
+      "from": "templates/android/app/src/main/kotlin/com/app/demo/OnePressBridge.kt",
+      "to": "android/app/src/main/kotlin/com/app/demo/OnePressBridge.kt"
     }
   ],
   "app_assets": [

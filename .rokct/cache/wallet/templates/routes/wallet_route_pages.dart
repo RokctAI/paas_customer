@@ -47,6 +47,8 @@ class WalletTopUpRouteView extends StatelessWidget {
 /// Host route shell for [WalletHistoryPage] (wallet_sdk-resident page).
 /// Constructor keeps the donor page's `isBackButton` param so navigation
 /// call-sites that pushed marketplace's page keep working after recompose.
+/// An app that set [WalletCardSection.statementOnly] gets the statement: no
+/// Top-up, Send or saved cards.
 @RoutePage(name: 'WalletHistoryRoute')
 class WalletHistoryRouteView extends StatelessWidget {
   final bool isBackButton;
@@ -55,5 +57,8 @@ class WalletHistoryRouteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      WalletHistoryPage(isBackButton: isBackButton);
+      WalletHistoryPage(
+        isBackButton: isBackButton,
+        statementOnly: WalletCardSection.statementOnly,
+      );
 }

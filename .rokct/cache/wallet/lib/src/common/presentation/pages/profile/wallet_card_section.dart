@@ -89,6 +89,13 @@ class WalletCardSection {
   /// profile.
   static bool showActions = true;
 
+  /// `true` for an app whose wallet holds no money and is only a statement
+  /// (Polaris, queue items 222 and 289): the card shows no Top-up / Send strip
+  /// and no [extraActions], and the `/wallet-history` route behind its history
+  /// arrow opens [WalletHistoryPage] with `statementOnly`, so no saved cards
+  /// either. Off by default, so every other app keeps all of them.
+  static bool statementOnly = false;
+
   /// Registers the 'wallet.card' section with base_sdk's
   /// [ProfileSectionRegistry] (first-wins per id; idempotent by the
   /// registry's own duplicate-drop). Called at boot by this SDK's
@@ -149,7 +156,8 @@ class WalletProfileCard extends StatelessWidget {
           wallet: wallet,
           symbol: WalletCardSection.symbol,
           onHistory: () => _pushGuarded(context, '/wallet-history'),
-          actions: WalletCardSection.showActions
+          actions: WalletCardSection.showActions &&
+                  !WalletCardSection.statementOnly
               ? [
                   Expanded(
                     child: SecondButton(

@@ -143,6 +143,9 @@ void main() {
       child: const _LoadingGridRegion(),
       read: (t) => containerFill(t, decoratedIn(LoadingGrid).first),
       expected: AppStyle.cardFor,
+      // The grid sits inside AppShimmer, which loops for as long as it
+      // shows, so the flip is followed by timed pumps, not a settle.
+      loops: true,
       reason: "the loading tiles kept the previous mode's grey",
     );
   });

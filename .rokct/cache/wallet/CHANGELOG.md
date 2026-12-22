@@ -1,3 +1,11 @@
+## 1.14.0
+
+- feat(history): a statement-only wallet shows no saved cards. `WalletHistoryPage(statementOnly: true)` also hides `SavedCardsSection`, and the new `WalletCardSection.statementOnly` carries the same choice to the profile's wallet card (no Top-up, Send or extra actions) and to the `/wallet-history` route behind its history arrow. For Polaris, whose borrowers never pay by saved card (Ray 2026-12-21: "Clients in Polaris don't but those in delivery platform do"; queue item 289). Off by default, so every other app, delivery platforms included, keeps its buttons and saved cards. Tests: `test/wallet_history_statement_only_test.dart`, `test/wallet_card_section_test.dart`.
+
+## 1.13.0
+
+- feat(history): `WalletHistoryPage(statementOnly: true)` hides the Top-up and Send buttons, for an app whose wallet holds no money and only lists lines like a statement (Polaris, Ray 2026-12-20: "The wallet was just for clients to see like a statement"; queue item 222). Off by default, so every other app keeps both. Test: `test/wallet_history_statement_only_test.dart`.
+
 ## 1.12.0
 
 - feat: send, receive, top-up and loan sheets open through base_sdk's shared app sheet (showAppSheet) with the shared head (AppSheetHead), instead of showCustomModalBottomSheet and their own handle and title (Ray, 29 Nov: no old-style modals). Receive no longer paints its own light box in dark mode.
