@@ -24,10 +24,14 @@ import 'dart:io';
 
 import 'package:base_sdk/src/di/injection.dart';
 import 'package:base_sdk/src/domain/interface/wallet.dart';
+import 'package:base_sdk/src/guide/guide_progress.dart';
+import 'package:base_sdk/src/guide/guide_store.dart';
+import 'package:base_sdk/src/services/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wallet_sdk/src/common/infrastructure/repositories/card_billing_api.dart';
 import 'package:wallet_sdk/src/common/infrastructure/repositories/wallet_repository.dart';
 import 'package:wallet_sdk/src/common/presentation/pages/cards/card_checkout_page.dart';
@@ -68,7 +72,13 @@ class _FakeApi extends CardBillingApi {
 }
 
 void main() {
-  setUp(() {
+  setUp(() async {
+    // The page's first-time guide is not what these tests check, and its
+    // overlay would take their taps.
+    SharedPreferences.setMockInitialValues({});
+    await LocalStorage.init();
+    await const LocalStorageGuideStore()
+        .write(walletTopUpGuide.id, const GuideProgress(enabled: false));
     if (!getIt.isRegistered<WalletRepositoryFacade>()) {
       getIt.registerSingleton<WalletRepositoryFacade>(WalletRepository());
     }

@@ -42,6 +42,14 @@ const Map<String, String> kAuthEnTranslations = {
   'auth_create_an_account': 'Create an account',
   'auth_continue_accepts_terms': 'By continuing you accept the Terms and Privacy Policy',
   'auth_continue_terms_lead': 'By continuing you accept the',
+  'auth_two_factor_tag': 'Two-factor',
+  'auth_two_factor_title': 'Enter your code',
+  'auth_two_factor_sub': 'Type the 6-digit code from your authenticator app.',
+  'auth_two_factor_first_sub': 'Add this account to your authenticator app first, then type the 6-digit code it shows.',
+  'auth_two_factor_add_app': 'Add to my authenticator app',
+  'auth_two_factor_copied': 'Set-up link copied. Paste it into your authenticator app.',
+  'auth_two_factor_sign_in': 'Sign in',
+  'auth_two_factor_wrong_code': "That code didn't work. Try the newest one.",
   'reset_password_text':
       'Enter the email address for your account and we will send you a '
           'link to reset your password.',

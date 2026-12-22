@@ -1,9 +1,9 @@
 {
   "packages": {
     "base_sdk": {
-      "version": "1.125.0",
+      "version": "1.134.2",
       "files": {
-        "lib/main.dart": "0fa31440977f693d89eb723c2a95dc46bbe92e5c2aa51fa6f330211c976df6b5",
+        "lib/main.dart": "4d37f7c717d24c7a6e4c23835c8c5c841505ba00f184f2e088d3d774e6e28d2c",
         "lib/core/presentation/app_widget.dart": "84693c3c20ad9b9ef484145f704299b5e2c008b582d99a9686eb683eb0899e1f",
         "lib/core/presentation/routes/app_router.dart": "7e7c72675c4a414818d0bed611623aa3248fc2ae3d264fe8fbed6f64bfd7c82c",
         "lib/core/presentation/routes/route_pages.dart": "fa862244b5c0344a8e25a061d4957e5af4792cdd9483b4bf63d041fa4fda105e",
@@ -211,7 +211,7 @@
         "assets/temp/discount6.png": "784e1ff8e0b7ec4b57bd72daf84960837251f7c011029a7332c85a0bc38642c1",
         "lib/core/presentation/theme/app_style.dart": "a41cdea4c78180c66b26633ed79139d9e44555146b9a446184c36ac6b36a55ef",
         "lib/core/presentation/theme/theme.dart": "0d3a0e59c133fccfd32dd80bf649e99d580d56605936fd8bd63e5d6301c7091e",
-        "lib/presentation/app_widget.dart": "f86cd436227650b26495e7de75ae3983a4d000529471430ec18eb6a7fadb17bd",
+        "lib/presentation/app_widget.dart": "6e0eccb487f27bed25236a0df386002a04a9f2137f9abde9e30ad68eb0aa1753",
         "lib/presentation/routes/app_router.dart": "3b99e50c60dab1161ccf14aa381f7481ab1baad0223575df04e4bda89a20464b",
         "lib/presentation/routes/route_pages.dart": "32ab7543d1b94e5b5aedd5a59604a390c373d6e881801c875e37f2ddd001d8c8",
         "lib/presentation/theme/theme.dart": "dccd0527934c068d0b8ef48d7d0677d068d1054e7fcc1e1eea1f6682912bfcd5",
@@ -227,8 +227,9 @@
         "android/app/src/main/kotlin/com/app/demo/SessionHandoffBridge.kt": "dce4b6c62147bfce895c9cae5570b8c2c756229700fcfa2cd3dd2d08b43a53e0",
         "android/app/src/main/res/drawable/splash_no_icon.xml": "158735d7d563198af387803ad38ceda355e37bbc65924d36a499f12a4850f969",
         "android/app/src/main/res/values-night/colors.xml": "7326730b7ad77f27409c3fac1737606fdaa3ba7733e738775f174d78fe18d4f3",
-        "android/app/src/main/res/xml/apk_paths.xml": "03e7bcad16a925d2818fd5dffc3e07fe8984ce20e0bf490eb5ca8cdf9aa44727",
-        "android/app/src/main/kotlin/com/app/demo/ApkInstallBridge.kt": "a05bd244481040a27b5137b1d325a50821f4b547ea1fcb5d1c9a14d6926d4287"
+        "android/app/src/main/res/xml/apk_paths.xml": "cbaedc75b46cb3dfe06be342fb6f399ce845ece637e91bba6c99329cc6ce5c80",
+        "android/app/src/main/kotlin/com/app/demo/ApkInstallBridge.kt": "b081fe2b86c6201273c19b5d4f7274e91f508e9a8b9f3b54eb53822250e2fcdf",
+        "android/app/src/main/kotlin/com/app/demo/UpdateWatchBridge.kt": "81bcd996c2dfe3ef824a5d7b68b593f2a7d57d0cf2462b217bed26ae2ad95256"
       },
       "routes": [
         {
@@ -637,7 +638,7 @@
       }
     },
     "auth_sdk": {
-      "version": "1.27.0",
+      "version": "1.29.0",
       "files": {
         "lib/presentation/routes/auth_route_pages.dart": "87b5d1dbc3f0f9417db5289be2c1ebbcb7dfecf1638f348b6f5ee1581f7ce4d2",
         "lib/presentation/routes/registration_step_pages.dart": "68aed195fc07db746a0919c7ba6d47ffa445ca86e7d9cf6ee50fbcb00e82d3c2",
@@ -1234,9 +1235,9 @@
       "boot_hooks": []
     },
     "wallet_sdk": {
-      "version": "1.12.0",
+      "version": "1.14.1",
       "files": {
-        "lib/presentation/routes/wallet_route_pages.dart": "86d07bc5c2e239b713c49a9caa4f2dc6007ec1e20aa9519aeb960f3fcc8ee5a7",
+        "lib/presentation/routes/wallet_route_pages.dart": "9086cb1ba11a2084531f814345e6c0e5246285e4fabaffd95f4bd15bc58b017f",
         "assets/demo/wallet/api.user.get_wallet_history.json": "0041f5565b4da148f0eef8d8dbc96946fc8c71c4b1ddf4e1ddce4e9912d44e26"
       },
       "routes": [
@@ -1509,7 +1510,7 @@
       ]
     },
     "comms_sdk": {
-      "version": "1.24.1",
+      "version": "1.26.2",
       "files": {
         "assets/demo/comms/api.notification.read_all_notifications.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
         "assets/demo/comms/api.notification.get_notification_count.json": "7f5fe0c8c47d512222153d9e5f72618d2952b88439c3b121ff492a8f02469314",
@@ -1517,13 +1518,16 @@
         "assets/demo/comms/api.admin_content.get_admin_faqs.json": "b6224855d5a5496f8aaf3fd07e595fef6bf9071c22a110a444ce4ffe55fd0cda",
         "assets/demo/comms/api.notification.get_user_notifications.json": "dd6b8431fb30c2f2cc1a0e482ce6540db0cdd5ddfa847155348ea92594e49179",
         "assets/demo/comms/api.notification.read_one_notification.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
-        "assets/demo/comms/api.page.get_page.json": "993f0d1ce3045b465bedbfd89c5aabf5993f80a4a10f1c93e0fc707c5f535cd9",
+        "assets/demo/comms/api.page.get_page.json": "d2537c71df2f8d1539c1e1bfd4d29f0f2ee3dd2c585a1c627a28acb916faf419",
         "assets/demo/comms/api.notification.get_notification_settings.json": "a7b60d72591768e25c273e27972f15702efd847212ce283c982ba5aba1d45043",
         "assets/demo/comms/api.system.get_global_settings.json": "bd79ef4bf926cae6e9cf15c508f2aa30b0abc3af7bd98fbe5056ee8d18dee941",
         "assets/demo/comms/api.system.get_currencies.json": "cb70e135ab501697b3c14a767decf891e029f2195fea5f40ae70e00cd64ab95b",
         "assets/demo/comms/api.translation.get_mobile_translations.json": "ad9606c0d503b0c27150d2a0c0a82ddf44037a34619f27cbdd7a050d6f7a26fa",
         "assets/demo/comms/api.language.get_languages.json": "6933ca5d43e6ce955b43f238b728f27e5444585699da1d722e60cae67a5bc16e",
-        "lib/presentation/routes/comms_route_pages.dart": "8682cf053fbc68ed79011be6c49afe1c9ed86ab95e415bf9e6a39a77a31b1347"
+        "lib/presentation/routes/comms_route_pages.dart": "8682cf053fbc68ed79011be6c49afe1c9ed86ab95e415bf9e6a39a77a31b1347",
+        "android/app/src/main/kotlin/com/app/demo/NotifyLook.kt": "1e4e0870de98fd142f3bd3d473c38463f11a866d74a87f55e132753d77f27d87",
+        "android/app/src/main/kotlin/com/app/demo/OnePressBridge.kt": "e2808bfd315aaa36389233163f24319fbb444a3202af7f2c68775ae63e1b4374",
+        "assets/demo/comms/api.faq.get_faqs.json": "edaf5676e1e7d929a46ef9d230fe695e421ba855ff54f5e905ae3b24d12041e5"
       },
       "routes": [
         {
@@ -1845,7 +1849,7 @@
       }
     },
     "desktop_sdk": {
-      "version": "1.2.3",
+      "version": "1.3.0",
       "files": {
         "windows/CMakeLists.txt": "4c0551abc092fec92e0688d6df3c48878ca581e0d63cc8734beaca4945de20be",
         "windows/.gitignore": "96345475f1a3c66bd32d28178fba151ab1506b35b1f7857b8f7651863093ea11",
@@ -2007,12 +2011,12 @@
   },
   "sdk_cache": {
     "base": {
-      "version": "1.125.0",
-      "hash": "59f8f28541040c1b"
+      "version": "1.134.2",
+      "hash": "c8b3366fa93227d9"
     },
     "comms": {
-      "version": "1.24.1",
-      "hash": "7cbceab3833979f7"
+      "version": "1.26.2",
+      "hash": "72aefce5acc9a3c4"
     },
     "marketplace": {
       "version": "1.19.0",
@@ -2039,8 +2043,8 @@
       "hash": "4db3cd5cdf5b15b1"
     },
     "auth": {
-      "version": "1.27.0",
-      "hash": "aaeb33e380977e78"
+      "version": "1.29.0",
+      "hash": "efad56879135e9de"
     },
     "users": {
       "version": "1.5.4",
@@ -2051,8 +2055,8 @@
       "hash": "e8d5d2bacd7ec2dd"
     },
     "wallet": {
-      "version": "1.12.0",
-      "hash": "6e41c7d28959edb0"
+      "version": "1.14.1",
+      "hash": "7c142ecf8e293f2c"
     },
     "payments": {
       "version": "1.5.0",
@@ -2075,8 +2079,8 @@
       "hash": "83864d75f80cd5e1"
     },
     "desktop": {
-      "version": "1.2.3",
-      "hash": "db828c939a0806a6"
+      "version": "1.3.0",
+      "hash": "729fb26aa0ec8de1"
     },
     "hms": {
       "version": "1.1.1",

@@ -1,3 +1,23 @@
+## 1.26.2
+
+- fix: in demo mode the help, terms and privacy pages show their text again. On 26 Sept the app moved to the public question list and to asking for a page by its route, but the demo answers kept the old shape, so help said it couldn't reach the server and the other two came up empty. Real accounts were never affected. The push permission test compiles again too. Fixed by Claude Duet.
+
+## 1.26.1
+
+- fix: the manager's notification page has its imports in order again. Since 7 Dec one import sat inside another, so the Manager app stopped at `Expected to find ';'`. No screen change. Fixed by Claude Duet.
+
+## 1.26.0
+
+- feat: one press, beside blind mode, for any app with someone to talk to (Ray 2026-12-22: "Bible I think will use it"). Holding the phone's assistant button opens the app from any other app. Moved from the Sticks app: the spoken setup step before blind mode (`BlindOnePressScreen`), the settings page (`OnePressPage`), the phone calls (`OnePress`, `OnePressBridge.kt`) and the words in English and Afrikaans, which now take the app's name. Off until an app sets `onePressSwitchedOn`; no other app gets a permission, an assistant entry or a screen. Needs base_sdk 1.134.2 to register the bridge. Built by Claude Duet.
+
+## 1.25.1
+
+- fix: the policy text PolicyReader loads is now `PolicyText`. Its old name, `PolicyPage`, is also corporate_sdk's screen, so every app with both SDKs stopped building (Polaris and Minilauncher, 21 Dec: "'PolicyPage' is imported from both"). No screen change. Fixed by Claude Duet.
+
+## 1.25.0
+
+- feat: one notification look for every app (Ray 2026-12-20: "Can that look be the standard all app use?"). On Android 11 and later, alerts, pushes shown while the app is open and reminders show the app's own logo large with its small icon at the corner, headed "<title> · <app> · now", like the Sticks' own notifications and the update notice. Each app shows its own logo and name. Older phones keep the plain notice. New `NotifyLook` and its native half `NotifyLook.kt` (installed; needs base_sdk 1.134.1, which registers it). Fixed by Claude Duet.
+
 ## 1.24.1
 
 - The driver and manager notification lists and Add card call `showAppSheet` (base_sdk 1.125.0 deletes `AppHelpers.showAlertDialog`).

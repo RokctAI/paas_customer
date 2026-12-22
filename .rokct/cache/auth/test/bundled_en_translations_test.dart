@@ -96,6 +96,15 @@ void main() {
         'auth_or': 'or',
         'auth_create_an_account': 'createAnAccount',
         'auth_continue_accepts_terms': 'statementTerms',
+        // The two-factor code sheet (two_factor_code_sheet.dart).
+        'auth_two_factor_tag': 'twoFactorTag',
+        'auth_two_factor_title': 'twoFactorTitle',
+        'auth_two_factor_sub': 'twoFactorSub',
+        'auth_two_factor_first_sub': 'twoFactorFirstSub',
+        'auth_two_factor_add_app': 'twoFactorAddApp',
+        'auth_two_factor_copied': 'twoFactorCopied',
+        'auth_two_factor_sign_in': 'twoFactorSignIn',
+        'auth_two_factor_wrong_code': 'twoFactorWrongCode',
       };
       for (final key in kAuthEnTranslations.keys) {
         final constant = constantsByKey[key];

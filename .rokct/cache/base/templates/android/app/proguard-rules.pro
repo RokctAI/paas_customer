@@ -45,3 +45,5 @@
 -keep,allowoptimization class **.LauncherPhoneBridge { public *; }
 -keep,allowoptimization class **.SticksLauncherBridge { public *; }
 -keep,allowoptimization class **.LauncherStickBridge { public *; }
+-keep,allowoptimization class **.NotifyLook { public *; }
+-keep,allowoptimization class **.OnePressBridge { public *; }
