@@ -1,6 +1,7 @@
 {
   "name": "wallet_sdk",
-  "version": "1.14.0",
+  "version": "1.14.1",
+  "_comment_version_1_14_1": "1.14.0 -> 1.14.1 (queue item 303): the Transactions page title gives way before the Top-up and Send buttons do, so they stay on a narrow phone. No visible change where it already fits; no cmd or install changed. Fixed by Claude Duet.",
   "_comment_version_1_14_0": "1.13.0 -> 1.14.0: a statement-only wallet shows no saved cards. WalletHistoryPage(statementOnly: true) also hides SavedCardsSection, and WalletCardSection.statementOnly (off by default) carries the same choice to the profile's wallet card (no Top-up, Send or extra actions) and to the /wallet-history route behind its history arrow. For Polaris, whose borrowers never pay by saved card (Ray 2026-12-21: \"Clients in Polaris don't but those in delivery platform do\"; queue item 289). Every other app, delivery platforms included, keeps its buttons and saved cards.",
   "_comment_version_1_13_0": "1.12.0 -> 1.13.0: WalletHistoryPage(statementOnly: true) hides the Top-up and Send buttons, for an app whose wallet holds no money and only lists lines like a statement (Polaris, Ray 2026-12-20: \"The wallet was just for clients to see like a statement\"; queue item 222). Off by default, so every other app keeps both.",
   "_comment_version_1_12_0": "1.11.0 -> 1.12.0: send, receive, top-up and loan sheets open through base_sdk's shared app sheet (showAppSheet) with the shared head (AppSheetHead), instead of showCustomModalBottomSheet and their own handle and title (Ray, 29 Nov: no old-style modals). Receive no longer paints its own light box in dark mode.",

@@ -1,3 +1,11 @@
+## 1.26.2
+
+- fix: in demo mode the help, terms and privacy pages show their text again. On 26 Sept the app moved to the public question list and to asking for a page by its route, but the demo answers kept the old shape, so help said it couldn't reach the server and the other two came up empty. Real accounts were never affected. The push permission test compiles again too. Fixed by Claude Duet.
+
+## 1.26.1
+
+- fix: the manager's notification page has its imports in order again. Since 7 Dec one import sat inside another, so the Manager app stopped at `Expected to find ';'`. No screen change. Fixed by Claude Duet.
+
 ## 1.26.0
 
 - feat: one press, beside blind mode, for any app with someone to talk to (Ray 2026-12-22: "Bible I think will use it"). Holding the phone's assistant button opens the app from any other app. Moved from the Sticks app: the spoken setup step before blind mode (`BlindOnePressScreen`), the settings page (`OnePressPage`), the phone calls (`OnePress`, `OnePressBridge.kt`) and the words in English and Afrikaans, which now take the app's name. Off until an app sets `onePressSwitchedOn`; no other app gets a permission, an assistant entry or a screen. Needs base_sdk 1.134.2 to register the bridge. Built by Claude Duet.

@@ -1,3 +1,7 @@
+## 1.14.1
+
+- fix(history): on the Transactions page a long title shortens instead of pushing Top-up and Send off a narrow phone or one with large text. No visible change where it already fits. Found when the page's tests first ran (queue item 303). Fixed by Claude Duet.
+
 ## 1.14.0
 
 - feat(history): a statement-only wallet shows no saved cards. `WalletHistoryPage(statementOnly: true)` also hides `SavedCardsSection`, and the new `WalletCardSection.statementOnly` carries the same choice to the profile's wallet card (no Top-up, Send or extra actions) and to the `/wallet-history` route behind its history arrow. For Polaris, whose borrowers never pay by saved card (Ray 2026-12-21: "Clients in Polaris don't but those in delivery platform do"; queue item 289). Off by default, so every other app, delivery platforms included, keeps its buttons and saved cards. Tests: `test/wallet_history_statement_only_test.dart`, `test/wallet_card_section_test.dart`.

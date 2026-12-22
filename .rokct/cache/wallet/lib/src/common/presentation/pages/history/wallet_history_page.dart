@@ -200,11 +200,17 @@ class _WalletHistoryState extends ConsumerState<WalletHistoryPage> {
                       Row(
                         children: [
                           10.horizontalSpace,
-                          Text(
-                            AppHelpers.getTranslation(TrKeys.transactions),
-                            style: AppStyle.interNoSemi(
-                              size: 18,
-                              color: AppStyle.textPrimary,
+                          // Gives way first, so a long word or a large text
+                          // size never pushes the buttons off the screen.
+                          Flexible(
+                            child: Text(
+                              AppHelpers.getTranslation(TrKeys.transactions),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppStyle.interNoSemi(
+                                size: 18,
+                                color: AppStyle.textPrimary,
+                              ),
                             ),
                           ),
                           if (!widget.statementOnly) ...[

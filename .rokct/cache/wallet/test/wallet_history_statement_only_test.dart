@@ -42,6 +42,13 @@ class _OneCardApi extends CardBillingApi {
       ];
 }
 
+// A phone. The test default (800x600) is a wide, low window that no phone has.
+void _phone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(375, 812);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 Widget _host(Widget child) {
   return ProviderScope(
     child: ScreenUtilInit(
@@ -53,6 +60,7 @@ Widget _host(Widget child) {
 
 void main() {
   testWidgets('the default page offers Top-up and Send', (tester) async {
+    _phone(tester);
     await tester.pumpWidget(
       _host(const WalletHistoryPage(isBackButton: false)),
     );
@@ -64,6 +72,7 @@ void main() {
 
   testWidgets('a statement-only page offers neither Top-up nor Send',
       (tester) async {
+    _phone(tester);
     await tester.pumpWidget(
       _host(const WalletHistoryPage(isBackButton: false, statementOnly: true)),
     );
@@ -73,6 +82,7 @@ void main() {
   });
 
   testWidgets('the default page keeps the saved cards', (tester) async {
+    _phone(tester);
     await tester.pumpWidget(
       _host(const WalletHistoryPage(isBackButton: false)),
     );
@@ -82,6 +92,7 @@ void main() {
   });
 
   testWidgets('a statement-only page has no saved cards', (tester) async {
+    _phone(tester);
     await tester.pumpWidget(
       _host(const WalletHistoryPage(isBackButton: false, statementOnly: true)),
     );
@@ -92,6 +103,7 @@ void main() {
 
   testWidgets('the saved cards section draws a row for a saved card',
       (tester) async {
+    _phone(tester);
     await tester.pumpWidget(
       _host(const Scaffold(body: SavedCardsSection(api: _OneCardApi()))),
     );
