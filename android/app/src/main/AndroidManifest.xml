@@ -42,6 +42,16 @@
             <data
                 android:scheme="tel"/>
         </intent>
+        <!-- Lets this app see our other apps on the phone (Android 11+); the same
+             entry as base_sdk's template. This app uses
+             rokct.permission.SESSION_HANDOFF but does not define it, on purpose:
+             beside a copy of one of our apps with another key Android would refuse
+             to install or update it. SessionHandoffBridge.guardIsOurs checks whose
+             permission it is instead (agent queue item 423). -->
+        <intent>
+            <action
+                android:name="rokct.intent.action.SESSION_HANDOFF"/>
+        </intent>
     </queries>
     <!-- Backup / device-transfer policy. allowBackup stays true so the app
          still restores, but res/xml/data_extraction_rules.xml (API 31+) and
