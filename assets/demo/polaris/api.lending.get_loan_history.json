@@ -1,0 +1,37 @@
+[
+  {
+    "name": "LR-DEMO-0004",
+    "loan": "LN-DEMO-0002",
+    "amount": 866.4,
+    "date": "2026-09-03",
+    "type": "repayment"
+  },
+  {
+    "name": "LR-DEMO-0003",
+    "loan": "LN-DEMO-0002",
+    "amount": 900.0,
+    "date": "2026-08-20",
+    "type": "repayment"
+  },
+  {
+    "name": "LD-DEMO-0002",
+    "loan": "LN-DEMO-0002",
+    "amount": 1500.0,
+    "date": "2026-08-04",
+    "type": "disbursement"
+  },
+  {
+    "name": "LR-DEMO-0001",
+    "loan": "LN-DEMO-0001",
+    "amount": 1012.4,
+    "date": "2026-06-24",
+    "type": "repayment"
+  },
+  {
+    "name": "LD-DEMO-0001",
+    "loan": "LN-DEMO-0001",
+    "amount": 800.0,
+    "date": "2026-06-10",
+    "type": "disbursement"
+  }
+]

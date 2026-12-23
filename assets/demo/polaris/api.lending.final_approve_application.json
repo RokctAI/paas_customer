@@ -1,0 +1,13 @@
+{
+  "name": "LA-DEMO-0001",
+  "status": "Approved",
+  "notice": {
+    "decision": "Approve",
+    "status": "Approved",
+    "headline": "Your loan is approved.",
+    "reasons": [],
+    "reapply": [],
+    "footer": "Sign the contract in the app to receive the money.",
+    "date": "$today"
+  }
+}
