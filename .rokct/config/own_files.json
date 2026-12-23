@@ -31,11 +31,11 @@
     },
     "android/app/src/main/res/values-night-v31/styles.xml": {
       "template": "7ce5809c52b67acecc67e0d61f0201d822ea8356f752dfc448e20f30f2946bb8",
-      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 714)."
+      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 733)."
     },
     "android/app/src/main/res/values-v31/styles.xml": {
       "template": "5a93f0299ae45b72ffc58b593047773eb926dbd2b46b164e7426e8e65867d263",
-      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 714)."
+      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 733)."
     },
     "ios/Runner.xcodeproj/project.pbxproj": {
       "template": "34f1ab7574820c1e145c0e0f93a6226a296b565a7d068e4fb5e3ce0d08c58c19",
