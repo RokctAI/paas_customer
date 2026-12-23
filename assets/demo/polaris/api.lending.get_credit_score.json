@@ -1,0 +1,14 @@
+{
+  "loan_application": "LA-DEMO-0001",
+  "decision": "Approve",
+  "pre_approved": true,
+  "notice": {
+    "decision": "Approve",
+    "status": "Waiting for final approval",
+    "headline": "Good news. You are pre-approved.",
+    "reasons": [],
+    "reapply": [],
+    "footer": "Final approval follows. Loan figures are shared only in the app.",
+    "date": "$today"
+  }
+}

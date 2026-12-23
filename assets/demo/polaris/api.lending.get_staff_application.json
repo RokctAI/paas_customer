@@ -1,0 +1,87 @@
+{
+  "$demo_select": {
+    "by": "payload.loan_application",
+    "cases": {
+      "LA-2026-0142": {
+        "name": "LA-2026-0142",
+        "applicant_name": "Nomvula Khumalo-Ndlovu-Mahlangu",
+        "amount": 1500,
+        "term": 1,
+        "status": "Submitted",
+        "pre_approved": true,
+        "engine": {
+          "score": 72,
+          "decision": "Approve",
+          "risk_level": "Low Risk"
+        },
+        "statement_state": "clear",
+        "statement_summary": "Checked, no holds",
+        "staff_note": "Income check passed. Two statement lines need a second look."
+      },
+      "LA-2026-0139": {
+        "name": "LA-2026-0139",
+        "applicant_name": "Sipho Kgosi",
+        "amount": 2000,
+        "term": 1,
+        "status": "Submitted",
+        "pre_approved": false,
+        "engine": {
+          "score": null,
+          "decision": "Pending",
+          "risk_level": "Unknown"
+        },
+        "statement_state": "none",
+        "statement_summary": "No statements read yet",
+        "staff_note": "The applicant's ID is waiting for a staff check"
+      },
+      "LA-2026-0131": {
+        "name": "LA-2026-0131",
+        "applicant_name": "Lerato Naidoo",
+        "amount": 800,
+        "term": 1,
+        "status": "Rejected",
+        "pre_approved": false,
+        "engine": {
+          "score": 0,
+          "decision": "Decline",
+          "risk_level": "High Risk"
+        },
+        "statement_state": "clear",
+        "statement_summary": "Checked, no holds",
+        "staff_note": "Declared income is 38.5% above the statements."
+      },
+      "LA-2026-0127": {
+        "name": "LA-2026-0127",
+        "applicant_name": "Kabelo Dlamini",
+        "amount": 3500,
+        "term": 2,
+        "status": "Approved",
+        "pre_approved": false,
+        "engine": {
+          "score": 84,
+          "decision": "Approve",
+          "risk_level": "Very Low Risk"
+        },
+        "statement_state": "clear",
+        "statement_summary": "Checked, no holds",
+        "staff_note": "Income check passed."
+      }
+    },
+    "default": {
+      "name": "LA-2026-0142",
+      "applicant_name": "Nomvula Khumalo-Ndlovu-Mahlangu",
+      "amount": 1500,
+      "term": 1,
+      "status": "Submitted",
+      "pre_approved": true,
+      "engine": {
+        "score": 72,
+        "decision": "Approve",
+        "risk_level": "Low Risk"
+      },
+      "statement_state": "clear",
+      "statement_summary": "Checked, no holds",
+      "staff_note": "Income check passed. Two statement lines need a second look."
+    }
+  }
+}

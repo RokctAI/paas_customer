@@ -1,0 +1,64 @@
+{
+  "$demo_select": {
+    "by": "payload.loan_application",
+    "cases": {
+      "LA-DEMO-0001": {
+        "name": "LA-DEMO-0001",
+        "status": "Rejected",
+        "rejection_reason": "Your income does not cover the repayment with your current expenses.",
+        "notice": {
+          "decision": "Decline",
+          "status": "Declined",
+          "headline": "We cannot approve this loan right now.",
+          "reasons": [
+            "Your income does not cover the repayment with your current expenses."
+          ],
+          "reapply": [
+            "your income has covered the repayment for three months"
+          ],
+          "footer": "Your Polaris team. Loan figures are shared only in the app.",
+          "date": "$today"
+        }
+      },
+      "LA-2026-0142": {
+        "name": "LA-2026-0142",
+        "status": "Rejected",
+        "rejection_reason": "Your income does not cover the repayment with your current expenses.",
+        "notice": {
+          "decision": "Decline",
+          "status": "Declined",
+          "headline": "We cannot approve this loan right now.",
+          "reasons": [
+            "Your income does not cover the repayment with your current expenses."
+          ],
+          "reapply": [
+            "your income has covered the repayment for three months"
+          ],
+          "footer": "Your Polaris team. Loan figures are shared only in the app.",
+          "date": "$today"
+        }
+      },
+      "LA-2026-0139": {
+        "name": "LA-2026-0139",
+        "status": "Rejected",
+        "rejection_reason": "Your income does not cover the repayment with your current expenses.",
+        "notice": {
+          "decision": "Decline",
+          "status": "Declined",
+          "headline": "We cannot approve this loan right now.",
+          "reasons": [
+            "Your income does not cover the repayment with your current expenses."
+          ],
+          "reapply": [
+            "your income has covered the repayment for three months"
+          ],
+          "footer": "Your Polaris team. Loan figures are shared only in the app.",
+          "date": "$today"
+        }
+      }
+    },
+    "default": {
+      "status": "success"
+    }
+  }
+}

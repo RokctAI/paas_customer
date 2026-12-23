@@ -1,0 +1,21 @@
+{
+  "$demo_select": {
+    "by": "payload.loan_application",
+    "cases": {
+      "LA-DEMO-0001": {
+        "loan_application": "LA-DEMO-0001",
+        "status": "Approved",
+        "notice": {
+          "decision": "Approve",
+          "status": "Approved",
+          "headline": "Your loan is approved.",
+          "reasons": [],
+          "reapply": [],
+          "footer": "Sign the contract in the app to receive the money.",
+          "date": "$today"
+        }
+      }
+    },
+    "default": {"loan_application": null, "status": "Pending", "notice": null}
+  }
+}

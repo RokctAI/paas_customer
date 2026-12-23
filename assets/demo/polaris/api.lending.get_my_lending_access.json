@@ -1,0 +1,9 @@
+{
+  "$demo_select": {
+    "by": "role",
+    "cases": {
+      "admin": {"is_staff": true, "roles": ["Loan Manager"], "has_customer": false, "currency": "ZAR"}
+    },
+    "default": {"is_staff": false, "roles": [], "has_customer": true, "currency": "ZAR"}
+  }
+}

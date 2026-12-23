@@ -1,0 +1,53 @@
+{
+  "_comment": "Native files the customer app keeps its own version of. Every compose compares the rest with the SDKs and stops on an old copy. How it works: The-Rokct-Protocol core/utils/flutter/composer/README.md.",
+  "files": {
+    "android/app/proguard-rules.pro": {
+      "template": "4cc3fed0fe7ff20cea021683fb400d6ef6f04e5feaa389f45ead9736c2e7085b",
+      "why": "The template and one more line, for a Huawei class the app does not ship."
+    },
+    "android/app/src/main/AndroidManifest.xml": {
+      "template": "2b4780c1bfa6ddace629a2fc98cec94ca78be429ba8ca4fc7af56899ee2fd56c",
+      "why": "Holds the lines each composed SDK adds (permissions, activities, receivers) and the app's own entries. Leaves out the SESSION_HANDOFF permission block on purpose: the note at <queries> there says why."
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "template": "0f8ba640389248ef1042f6ad5e1d227a9cb2289bd806d15deb84889096ecd7ce",
+      "why": "The customer app's own logo."
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "template": "12bc7f24da8e062aa53882dfa05f1d47cb89977e1e6f37dbc62354c2efd09550",
+      "why": "The customer app's own logo."
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "template": "e72cd68c4fc86130aa94f3cfa3e5a84afad6ff5a365b25a279ed56059cc3e26a",
+      "why": "The customer app's own logo."
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "template": "b247895d5083646dfd6a8039e990a59d9cd2ee2476540d0b780e7f0be00f9b72",
+      "why": "The customer app's own logo."
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "template": "ac28999aa0f66c0855654e8a0a462a8dcbf0255e0ece057ff63865007aa4513e",
+      "why": "The customer app's own logo."
+    },
+    "android/app/src/main/res/values-night-v31/styles.xml": {
+      "template": "7ce5809c52b67acecc67e0d61f0201d822ea8356f752dfc448e20f30f2946bb8",
+      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 733)."
+    },
+    "android/app/src/main/res/values-v31/styles.xml": {
+      "template": "5a93f0299ae45b72ffc58b593047773eb926dbd2b46b164e7426e8e65867d263",
+      "why": "The first moment of opening still shows Android's page with the app's icon. The SDK's quieter one changes what people see, so it waits for Ray (agent queue item 733)."
+    },
+    "ios/Runner.xcodeproj/project.pbxproj": {
+      "template": "34f1ab7574820c1e145c0e0f93a6226a296b565a7d068e4fb5e3ce0d08c58c19",
+      "why": "The customer app's own name and links in the iPhone project."
+    },
+    "ios/Runner/Info.plist": {
+      "template": "c22ccfceecf4f3d90ba495832ebfd31df4674855ffc851e626e4e24c6cfeac99",
+      "why": "The customer app's own name and links in the iPhone project."
+    },
+    "ios/Runner/Runner.entitlements": {
+      "template": "aebada845ce0ff860fa6dafa58b310de50e905de485b9a161236216cb699c0a1",
+      "why": "The customer app's own name and links in the iPhone project."
+    }
+  }
+}

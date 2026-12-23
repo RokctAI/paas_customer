@@ -1,0 +1,25 @@
+{
+  "loan_product": "Juvo small loan",
+  "product_name": "Juvo small loan",
+  "agent_name": "Juvo",
+  "currency": "ZAR",
+  "maximum_loan_amount": 1000,
+  "period_choices": [1, 2, 3],
+  "rate_of_interest": 0,
+  "loan_amount": 300,
+  "repayment_periods": 3,
+  "quote": {
+    "total": "R100.00",
+    "total_label": "a month for 3 months",
+    "total_amount": 300,
+    "lines": [
+      {"label": "Loan amount", "amount": "R300.00"},
+      {"label": "Total to repay", "amount": "R300.00"}
+    ]
+  },
+  "schedule": [
+    {"due_date": "2027-01-20", "amount": 100},
+    {"due_date": "2027-02-20", "amount": 100},
+    {"due_date": "2027-03-20", "amount": 100}
+  ]
+}
