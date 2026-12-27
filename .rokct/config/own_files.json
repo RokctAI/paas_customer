@@ -6,7 +6,7 @@
       "why": "The template and one more line, for a Huawei class the app does not ship."
     },
     "android/app/src/main/AndroidManifest.xml": {
-      "template": "19629db93cd5ae5ee63b254945675c1c6f141c3690dfcc38013330f8181bd486",
+      "template": "80d735684aebee5a6a2118d233aea3514682ea1628b1a1c1936986598680cb1b",
       "why": "Holds the lines each composed SDK adds (permissions, activities, receivers) and the app's own entries. Leaves out the SESSION_HANDOFF permission block on purpose: the note at <queries> there says why."
     },
     "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
